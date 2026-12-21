@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Belly bands</title>
+<style>@page { size: 14in 8.5in; margin: 0 } body { margin: 0 } svg { display: block }</style></head><body>
+<script>
+// Box assumed 11 x 3 x 2 in (kraft gift box). Band wraps the short girth; seam under the box.
+const BOXW = 3, BOXH = 2, OVER = 0.75, BH = 1.5;
+const L = 2 * (BOXW + BOXH) + OVER;              // 10.75 in
+const X0 = (14 - L) / 2, Y0 = 0.5, GAP = 0.4;
+const ink = "#22382C", gold = "#A8843E", cream = "#F3EDE0", kraft = "#9C7650";
+const F = 'font-family="Liberation Serif, DejaVu Serif, Georgia, serif"';
+// panel edges from left: half bottom, side, top, side, half bottom, overlap
+const edges = [0, BOXW/2, BOXW/2+BOXH, BOXW/2+BOXH+BOXW, BOXW/2+2*BOXH+BOXW, 2*BOXW+2*BOXH, L];
+function t(x, y, s, size, fill, extra="") { return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${F} ${extra}>${s}</text>`; }
+function band(y, name, kind) {
+  let s = `<rect x="${X0}" y="${y}" width="${L}" height="${BH}" fill="${cream}" stroke="#bbb" stroke-width="0.006" stroke-dasharray="0.04 0.03"/>`;
+  // gold rules top and bottom
+  for (const yy of [y + 0.14, y + BH - 0.14]) s += `<line x1="${X0}" y1="${yy}" x2="${X0 + edges[5]}" y2="${yy}" stroke="${gold}" stroke-width="0.012"/>`;
+  // glue area
+  s += `<rect x="${X0 + edges[5]}" y="${y}" width="${OVER}" height="${BH}" fill="#e7dfcf"/>` +
+       t(X0 + edges[5] + OVER/2, y + BH/2 + 0.03, "GLUE", 0.08, kraft, 'letter-spacing="0.02"');
+  // fold ticks outside the band
+  for (const e of edges.slice(1, 6)) for (const [a, b] of [[y - 0.18, y - 0.05], [y + BH + 0.05, y + BH + 0.18]])
+    s += `<line x1="${X0 + e}" y1="${a}" x2="${X0 + e}" y2="${b}" stroke="#999" stroke-width="0.006"/>`;
+  const top = X0 + (edges[2] + edges[3]) / 2, s1 = X0 + (edges[1] + edges[2]) / 2, s2 = X0 + (edges[3] + edges[4]) / 2;
+  s += t(top, y + 0.45, "PA'S TREASURES", 0.1, kraft, 'letter-spacing="0.035"') +
+       t(top, y + 0.86, name, 0.3, ink, 'letter-spacing="0.02"') +
+       t(top, y + 1.13, kind, 0.11, ink, 'font-style="italic"');
+  s += t(s1, y + BH/2 + 0.035, "Joined by hand", 0.1, ink, 'font-style="italic"') +
+       t(s2, y + BH/2 + 0.035, "Made on Long Island", 0.1, ink, 'font-style="italic"');
+  return s;
+}
+const bands = [["Sashi", "Sliding-lid chopstick case"], ["Inrō", "Inset-lid chopstick case"],
+               ["Kumiko", "Chopstick case with asanoha lattice"], ["Chopstick case", "Hardwood, made by hand"]];
+let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="14in" height="8.5in" viewBox="0 0 14 8.5">`;
+bands.forEach(([n, k], i) => svg += band(Y0 + i * (BH + GAP), n, k));
+svg += `<text x="${X0}" y="8.3" font-size="0.09" fill="#888" ${F}>Legal paper, landscape. Band ${L}" × ${BH}" for an 11 × 3 × 2" box. Score at the tick marks; the top panel sits centered on the lid and the seam goes underneath.</text></svg>`;
+document.write(svg);
+</script></body></html>
