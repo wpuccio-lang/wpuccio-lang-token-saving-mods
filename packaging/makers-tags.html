@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Maker's tags</title>
+<style>
+@page { size: 8.5in 11in; margin: 0 }
+body { margin: 0 }
+svg { display: block; page-break-after: always }
+</style></head><body>
+<script>
+// Tags 1.75 x 3.25 in, 4 across x 3 down on US letter. Print on kraft card stock.
+const W = 1.75, H = 3.25, GX = 0.25, GY = 0.25, X0 = 0.375, Y0 = 0.375, CH = 0.3;
+const ink = "#22382C", gold = "#A8843E";
+const F = 'font-family="Liberation Serif, DejaVu Serif, Georgia, serif"';
+function outline(x, y) {
+  const p = [[x+CH,y],[x+W-CH,y],[x+W,y+CH],[x+W,y+H],[x,y+H],[x,y+CH]].map(a=>a.join(",")).join(" ");
+  return `<polygon points="${p}" fill="none" stroke="#aaa" stroke-width="0.006" stroke-dasharray="0.04 0.03"/>
+  <circle cx="${x+W/2}" cy="${y+0.28}" r="0.09" fill="none" stroke="#aaa" stroke-width="0.006" stroke-dasharray="0.03 0.02"/>
+  <circle cx="${x+W/2}" cy="${y+0.28}" r="0.15" fill="none" stroke="${gold}" stroke-width="0.008"/>`;
+}
+function t(x, y, s, size, extra="") { return `<text x="${x}" y="${y}" font-size="${size}" fill="${ink}" text-anchor="middle" ${F} ${extra}>${s}</text>`; }
+function front(x, y) {
+  const cx = x + W/2;
+  return outline(x, y) +
+    t(cx, y+0.82, "PA'S TREASURES", 0.085, 'letter-spacing="0.03"') +
+    `<line x1="${cx-0.45}" y1="${y+0.95}" x2="${cx+0.45}" y2="${y+0.95}" stroke="${gold}" stroke-width="0.008"/>` +
+    `<rect x="${cx-0.3}" y="${y+1.25}" width="0.6" height="0.6" fill="none" stroke="${ink}" stroke-width="0.022"/>` +
+    `<rect x="${cx-0.25}" y="${y+1.3}" width="0.5" height="0.5" fill="none" stroke="${ink}" stroke-width="0.006"/>` +
+    t(cx, y+1.67, "PT", 0.26, 'letter-spacing="0.01"') +
+    t(cx, y+2.35, "Made by hand", 0.11, 'font-style="italic"') +
+    t(cx, y+2.52, "on Long Island", 0.11, 'font-style="italic"') +
+    `<line x1="${cx-0.45}" y1="${y+2.8}" x2="${cx+0.45}" y2="${y+2.8}" stroke="${gold}" stroke-width="0.008"/>` +
+    t(cx, y+3.0, "HARDWOOD · JOINED BY HAND", 0.06, 'letter-spacing="0.01"');
+}
+function back(x, y) {
+  const lx = x + 0.18, rx = x + W - 0.18;
+  let s = outline(x, y) + t(x+W/2, y+0.7, "MAKER'S RECORD", 0.08, 'letter-spacing="0.03"') +
+    `<line x1="${x+W/2-0.45}" y1="${y+0.8}" x2="${x+W/2+0.45}" y2="${y+0.8}" stroke="${gold}" stroke-width="0.008"/>`;
+  const rows = [["Piece", null], ["Wood", null], ["No.", null], ["Date", null], ["Finish", "beeswax, orange oil"], ["Maker", "William, Pa's Treasures"]];
+  rows.forEach(([k, v], i) => {
+    const yy = y + 1.12 + i * 0.33;
+    s += `<text x="${lx}" y="${yy}" font-size="0.085" fill="${ink}" ${F}>${k}</text>`;
+    if (v) s += `<text x="${rx}" y="${yy}" font-size="0.075" fill="${ink}" text-anchor="end" font-style="italic" ${F}>${v}</text>`;
+    else s += `<line x1="${lx+0.42}" y1="${yy+0.01}" x2="${rx}" y2="${yy+0.01}" stroke="${ink}" stroke-width="0.005"/>`;
+  });
+  return s + t(x+W/2, y+3.08, "Wipe dry · re-wax yearly", 0.065, 'font-style="italic"');
+}
+function page(fn) {
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 8.5 11">`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += fn(X0 + c*(W+GX), Y0 + r*(H+GY));
+  return s + "</svg>";
+}
+document.write(page(front) + page(back));
+</script>
+</body></html>
