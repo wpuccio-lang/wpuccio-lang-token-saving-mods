@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Market table sign</title>
+<style>
+@page { size: 8.5in 11in; margin: 0 }
+body { margin: 0; font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; color: #22382C }
+.page { width: 8.5in; height: 11in; position: relative; box-sizing: border-box; page-break-after: always; overflow: hidden }
+.sign { background: #F3EDE0; padding: 1.15in 0.85in 0.7in }
+.frame { position: absolute; inset: 0.4in; border: 1.2pt solid #A8843E }
+.brand { text-align: center; font-size: 12pt; letter-spacing: 0.3em; color: #9C7650 }
+h1 { text-align: center; font-weight: normal; font-size: 46pt; letter-spacing: 0.04em; margin: 0.18in 0 0.08in }
+.tag { text-align: center; font-style: italic; font-size: 15pt; margin-bottom: 0.45in }
+.rule { width: 1.6in; margin: 0 auto 0.7in; border-top: 1pt solid #A8843E }
+.item { display: flex; align-items: baseline; margin: 0 0 0.6in }
+.item .n { font-size: 30pt; letter-spacing: 0.03em; width: 1.9in }
+.item .d { flex: 1; font-size: 14pt; line-height: 1.35; padding-right: 0.15in }
+.item .p { font-size: 30pt; text-align: right; width: 1in }
+.add { border-top: 0.75pt solid #A8843E; padding-top: 0.22in; display: flex; justify-content: space-between; font-size: 15pt }
+.ask { text-align: center; font-style: italic; font-size: 15pt; margin-top: 0.75in }
+.foot { position: absolute; left: 0; right: 0; bottom: 0.75in; text-align: center; font-size: 11pt; letter-spacing: 0.18em; color: #9C7650 }
+.tent { position: absolute; left: 1in; width: 6.5in; height: 3in; box-sizing: border-box; border: 0.5pt dashed #aaa }
+.half { height: 1.5in; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F3EDE0; box-sizing: border-box }
+.half.top { transform: rotate(180deg); border-bottom: 0.5pt dashed #aaa }
+.half .b { font-size: 8pt; letter-spacing: 0.25em; color: #9C7650 }
+.half .n { font-size: 24pt; letter-spacing: 0.03em; margin: 0.03in 0 }
+.half .d { font-size: 10pt; font-style: italic }
+.half .p { font-size: 15pt; margin-top: 0.04in }
+.note { position: absolute; left: 1in; bottom: 0.4in; font-family: Arial, sans-serif; font-size: 8pt; color: #888 }
+</style></head><body>
+<div class="page sign">
+  <div class="frame"></div>
+  <div class="brand">PA'S TREASURES</div>
+  <h1>Chopstick Cases</h1>
+  <div class="tag">Built in the Japanese tradition, made by hand on Long Island</div>
+  <div class="rule"></div>
+  <div class="item"><div class="n">Sashi</div><div class="d">Sliding lid. Ash or maple, corners pinned with pegs of the same wood.</div><div class="p">$65</div></div>
+  <div class="item"><div class="n">Inrō</div><div class="d">Inset lid that settles slowly onto its inner lip. All cherry. One pair of chopsticks.</div><div class="p">$125</div></div>
+  <div class="item"><div class="n">Kumiko</div><div class="d">Walnut, with a hand-fitted maple lattice in the lid. Two pairs of chopsticks, two rests, wrapped in cloth.</div><div class="p">$195</div></div>
+  <div class="add"><span>Matching hand-planed chopsticks, cut from the same board</span><span>$18 a pair</span></div>
+  <div class="ask">Please pick one up and feel the lid settle.</div>
+  <div class="foot">ONE WOOD · JOINED BY HAND · BEESWAX FINISH</div>
+</div>
+<script>
+const t = [["Sashi","Sliding-lid chopstick case","$65"],["Inrō","Inset-lid chopstick case","$125"],["Kumiko","Walnut case, maple lattice lid","$195"]];
+let h = '<div class="page">';
+t.forEach(([n,d,p],i)=>{ const half = cls => `<div class="half ${cls}"><div class="b">PA'S TREASURES</div><div class="n">${n}</div><div class="d">${d}</div><div class="p">${p}</div></div>`;
+  h += `<div class="tent" style="top:${0.6+i*3.35}in">${half("top")}${half("")}</div>`; });
+h += '<div class="note">Tent cards: cut on the dashed outline, fold on the middle line. Both sides read upright when folded.</div></div>';
+document.write(h);
+</script>
+</body></html>
