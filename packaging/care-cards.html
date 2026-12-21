@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Chopstick case care cards</title>
+<style>
+@page { size: 11in 8.5in; margin: 0 }
+body { margin: 0; font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; color: #22382C }
+.page { width: 11in; height: 8.5in; position: relative; page-break-after: always; overflow: hidden }
+.card { position: absolute; left: 2in; width: 7in; height: 2.5in; box-sizing: border-box;
+  background: #F3EDE0; padding: 0.22in 0.35in; display: flex; flex-direction: column }
+.c1 { top: 0.5in } .c2 { top: 3in } .c3 { top: 5.5in }
+.crop { position: absolute; background: #999 }
+.rule { height: 0; border-top: 0.75pt solid #A8843E; margin: 0.07in 0 }
+.brand { font-size: 9pt; letter-spacing: 0.22em; text-transform: uppercase; color: #9C7650 }
+.front { flex-direction: row; gap: 0.35in; align-items: stretch }
+.front .left { flex: 1.3; display: flex; flex-direction: column; justify-content: center; border-right: 0.75pt solid #A8843E; padding-right: 0.3in }
+.front .name { font-size: 30pt; letter-spacing: 0.04em; margin: 0.06in 0 0.02in }
+.front .kind { font-size: 11pt; font-style: italic }
+.front .meta { font-size: 9.5pt; margin-top: 0.1in; line-height: 1.4 }
+.front .right { flex: 1; display: flex; flex-direction: column; justify-content: center; font-size: 10pt }
+.line { display: flex; align-items: flex-end; margin: 0.09in 0 }
+.line span { width: 0.75in } .line i { flex: 1; border-bottom: 0.5pt solid #22382C; height: 0.17in }
+.back h2 { font-size: 13pt; font-weight: normal; letter-spacing: 0.08em; margin: 0 }
+.back .cols { display: flex; gap: 0.35in; font-size: 9.4pt; line-height: 1.32; margin-top: 0.02in }
+.back ul { margin: 0; padding-left: 0.16in; flex: 1.15 } .back .cols > div { flex: 1 } .back li { margin-bottom: 0.03in }
+.back p { margin: 0 0 0.06in }
+.back .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 8.5pt; color: #9C7650; letter-spacing: 0.08em }
+</style></head><body>
+<script>
+const cases = [
+  ["Sashi", "Sliding-lid chopstick case", "Grain wrapped around four corners, pinned with walnut pegs. Lid held by fit alone."],
+  ["Inrō", "Inset-lid chopstick case", "Cut open from one closed box, so the lid and base share their grain. Walnut-keyed miters."],
+  ["Kumiko", "Chopstick case with asanoha lattice", "Hemp-leaf lattice fitted by hand without glue. Box-jointed walnut, quartersawn oak lid."]
+];
+function crops(){ let s=""; for (const y of [0.5,3,5.5,8]) for (const x of [2,9]) {
+  s+=`<div class="crop" style="left:${x<5?x-0.4:x+0.1}in;top:${y}in;width:0.3in;height:0.5pt"></div>`;}
+  for (const x of [2,9]) for (const y of [0.15, 8.05]) s+=`<div class="crop" style="left:${x}in;top:${y}in;width:0.5pt;height:0.3in"></div>`;
+  return s; }
+let html = "";
+for (const [name, kind, meta] of cases) {
+  html += `<div class="page">${crops()}` + [1,2,3].map(i => `
+  <div class="card front c${i}">
+    <div class="left"><div class="brand">Pa's Treasures</div><div class="name">${name}</div>
+      <div class="kind">${kind}</div><div class="meta">${meta}</div></div>
+    <div class="right">
+      <div class="line"><span>Wood</span><i></i></div>
+      <div class="line"><span>No.</span><i></i></div>
+      <div class="line"><span>Made</span><i></i></div>
+      <div class="line"><span>Finish</span><em style="font-size:9.5pt">beeswax and orange oil</em></div>
+    </div></div>`).join("") + `</div>`;
+}
+html += `<div class="page">${crops()}` + [1,2,3].map(i => `
+  <div class="card back c${i}">
+    <h2>Caring for your case</h2><div class="rule"></div>
+    <div class="cols">
+      <ul><li>Wipe with a dry or slightly damp cloth.</li>
+        <li>Do not soak it or put it in the dishwasher.</li>
+        <li>Keep it out of direct heat and strong sun.</li>
+        <li>Let chopsticks dry before you put them away.</li></ul>
+      <div><p>Once or twice a year, rub in a little beeswax and orange oil with a soft cloth and buff it off.</p>
+        <p>The wood will deepen in color with light and use. That is part of its character.</p></div>
+    </div>
+    <div class="foot"><span>MADE BY HAND ON LONG ISLAND</span><span>PA'S TREASURES</span></div>
+  </div>`).join("") + `</div>`;
+document.write(html);
+</script>
+</body></html>
