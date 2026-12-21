@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Price tags</title>
+<style>
+@page { size: 8.5in 11in; margin: 0 }
+body { margin: 0; font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; color: #22382C }
+.page { width: 8.5in; height: 11in; position: relative; page-break-after: always; overflow: hidden }
+.note { position: absolute; left: 0; right: 0; bottom: 0.3in; text-align: center; font-size: 8.5pt; font-style: italic; color: #777 }
+.t { position: absolute; box-sizing: border-box; background: #F3EDE0; text-align: center;  background: none }
+.t svg { position: absolute; left: 0; top: 0; z-index: -1 }
+.t { z-index: 0 }
+.hole { position: absolute; left: 50%; width: 0.19in; height: 0.19in; margin-left: -0.095in; border-radius: 50%; border: 0.75pt solid #A8843E; box-sizing: border-box; background: #fff }
+.case { width: 2.25in; height: 3.25in; padding-top: 0.62in }
+.case .hole { top: 0.27in }
+.b { font-size: 7pt; letter-spacing: 0.28em; color: #9C7650 }
+.n { font-size: 22pt; letter-spacing: 0.03em; margin: 0.08in 0 0.02in }
+.w { font-size: 9pt; letter-spacing: 0.2em; color: #9C7650 }
+.r { width: 0.55in; margin: 0.12in auto; border-top: 0.75pt solid #A8843E }
+.d { font-size: 9pt; line-height: 1.35; padding: 0 0.28in; height: 0.62in }
+.p { font-size: 26pt; margin-top: 0 }
+.f { position: absolute; left: 0; right: 0; bottom: 0.24in; font-size: 6.5pt; letter-spacing: 0.12em; color: #9C7650 }
+.stick { width: 1.5in; height: 2.6in; padding-top: 0.55in }
+.stick .hole { top: 0.25in }
+.stick .n { font-size: 14pt; line-height: 1.15 }
+.stick .d { font-size: 8pt; padding: 0 0.18in; height: 0.5in }
+.stick .p { font-size: 20pt }
+.stick .b { letter-spacing: 0.18em }
+</style></head><body>
+<div class="page" id="p1"></div>
+<div class="page" id="p2"></div>
+<script>
+function out(w, h) { const W = w*100, H = h*100, c = 30, m = 12, k = 20;
+  const poly = (o, cc) => `${o+cc},${o} ${W-o-cc},${o} ${W-o},${o+cc} ${W-o},${H-o} ${o},${H-o} ${o},${o+cc}`;
+  return `<svg width="${w}in" height="${h}in" viewBox="0 0 ${W} ${H}"><polygon points="${poly(0.5,c)}" fill="#F3EDE0" stroke="#b9b2a3" stroke-width="0.7" stroke-dasharray="4 3"/><polygon points="${poly(m,k)}" fill="none" stroke="#A8843E" stroke-width="1"/></svg>`; }
+const C = {
+  sashi: ["Sashi", "Sliding lid. Corners pinned with pegs of the same wood.", "$65"],
+  inro:  ["Inrō", "Inset lid that settles onto its inner lip. One pair of chopsticks.", "$125"],
+  kumiko:["Kumiko", "Maple lattice lid. Two pairs of chopsticks, two rests, wrapped in cloth.", "$195"] };
+const rows = [["sashi","ASH"],["sashi","MAPLE"],["sashi","MAPLE"],["inro","CHERRY"],["inro","CHERRY"],["inro","CHERRY"],["kumiko","WALNUT"],["kumiko","WALNUT"],["kumiko","WALNUT"]];
+let h = "";
+rows.forEach(([k, wood], i) => {
+  const [n, d, p] = C[k], x = 0.65 + (i % 3) * 2.5, y = 0.35 + Math.floor(i / 3) * 3.4;
+  h += `<div class="t case" style="left:${x}in;top:${y}in">${out(2.25,3.25)}<div class="hole"></div><div class="b">PA'S TREASURES</div><div class="n">${n}</div><div class="w">${wood}</div><div class="r"></div><div class="d">${d}</div><div class="p">${p}</div><div class="f">MADE BY HAND · LONG ISLAND</div></div>`;
+});
+document.getElementById("p1").innerHTML = h + `<div class="note">Print on cream cardstock at actual size. Cut on the dashed lines, punch the circle, tie on with cotton twine.</div>`;
+h = "";
+const sw = ["MAPLE","MAPLE","MAPLE","ASH","ASH","ASH","CHERRY","CHERRY","CHERRY","WALNUT","WALNUT","WALNUT"];
+sw.forEach((wood, i) => {
+  const x = 0.6 + (i % 4) * 1.9, y = 0.45 + Math.floor(i / 4) * 3.05;
+  h += `<div class="t stick" style="left:${x}in;top:${y}in">${out(1.5,2.6)}<div class="hole"></div><div class="b">PA'S TREASURES</div><div class="n">Chopsticks</div><div class="w">${wood}</div><div class="r"></div><div class="d">Hand-planed, one pair, from the same board as the cases.</div><div class="p">$18</div></div>`;
+});
+document.getElementById("p2").innerHTML = h + `<div class="note">Chopstick pair tags. Print, cut and punch the same way.</div>`;
+</script></body></html>
