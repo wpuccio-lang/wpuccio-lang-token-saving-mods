@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Yard call sheet</title>
+<style>
+@page { size: 8.5in 11in; margin: 0.35in 0.45in }
+body { margin: 0; font-family: "Liberation Sans", Arial, sans-serif; font-size: 9.5pt; color: #111 }
+h1 { font-family: "Liberation Serif", Georgia, serif; font-size: 17pt; margin: 0 }
+.sub { color: #555; margin: 2pt 0 8pt }
+h2 { font-size: 10.5pt; margin: 7pt 0 3pt; border-bottom: 1pt solid #111; padding-bottom: 2pt; text-transform: uppercase; letter-spacing: 0.06em }
+.cols { display: flex; gap: 0.3in }
+.cols > div { flex: 1 }
+ol, ul { margin: 0; padding-left: 15pt } li { margin-bottom: 2.5pt }
+table { width: 100%; border-collapse: collapse; font-size: 9pt }
+th, td { border: 0.75pt solid #444; padding: 3pt 4pt; text-align: left; vertical-align: top }
+th { background: #eee }
+.yard td { height: 11pt } .yard th, .yard td { padding: 2pt 4pt }
+.yard th:first-child { width: 1.45in }
+.yardname { font-weight: bold; font-size: 10pt }
+.box { display: inline-block; width: 8pt; height: 8pt; border: 0.75pt solid #111; margin-right: 4pt; vertical-align: -1pt }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 0.25in }
+</style></head><body>
+<h1>Pa's Treasures — lumber yard call sheet</h1>
+<div class="sub">Chopstick case prototypes · December 2026 · Planning prices: maple $6–9, cherry $8–12, walnut $11–17 per bd ft</div>
+
+<div class="cols">
+<div>
+<h2>What to buy</h2>
+<table>
+<tr><th>Wood (4/4)</th><th>Amount (6 × 36 in)</th><th>For</th></tr>
+<tr><td>Hard maple, very straight grain</td><td>1.5 bd ft</td><td>Sashi; kumiko strips</td></tr>
+<tr><td>Cherry, straight / rift grain</td><td>1.5 bd ft</td><td>Inrō, all parts</td></tr>
+<tr><td>Black walnut</td><td>1.5 bd ft</td><td>Kumiko case and lid; chopsticks</td></tr>
+</table>
+<h2>Choosing boards</h2>
+<ul>
+<li>Straight, tight grain on the face; quartersawn or rift on the edge.</li>
+<li>No knots, checks, or sapwood streaks in the walnut.</li>
+<li>Sight down the edge: flat, no twist or cup.</li>
+<li>Ask for moisture content: aim for 6–8%.</li>
+<li>One board per species, so every case's grain matches.</li>
+</ul>
+</div>
+<div>
+<h2>On the phone</h2>
+<p style="margin:0 0 4pt"><i>"Hi, I'm William with Pa's Treasures, a small furniture and box shop on the Island. I'm buying hardwood for a few prototype boxes."</i></p>
+<ol>
+<li>Do you sell to walk-ins and small shops?</li>
+<li>Price per bd ft: 4/4 hard maple, cherry, walnut? Grade (FAS / Select)?</li>
+<li>Do you have straight-grained cherry, quartersawn or rift?</li>
+<li>Kiln-dried? Rough or S2S?</li>
+<li>Will you sell a short piece (~3 ft)? Minimum order?</li>
+<li>Can I pick my own boards?</li>
+<li>Price break at 50 or 100 bd ft?</li>
+<li>Hours? Call ahead before coming in?</li>
+</ol>
+<p style="margin:4pt 0 0"><i>"Thanks, that helps. Can I get your name in case I call back?"</i></p>
+</div>
+</div>
+
+<h2>Answers</h2>
+<div class="grid">
+<script>
+const yards = [["Urban Hardwoods","257 Broadway, Huntington Station","(631) 427-0600"],
+ ["Roberts Plywood","45 N Industry Ct, Deer Park","(631) 586-7700"],
+ ["All Island Hardwood Supplies","200 Blydenburg Rd, Islandia","(631) 582-8700"],
+ ["Riverhead Building Supply","Riverhead and Calverton","(631) 727-3650"]];
+const rows = ["Spoke with / date","Maple $/bd ft · grade","Cherry $/bd ft · grade","Walnut $/bd ft · grade","Kiln-dried · rough/S2S","Short pieces? Minimum","Pick boards? Hours","Total for 4.5 bd ft"];
+for (const [n,a,p] of yards) document.write(`<table class="yard"><tr><th colspan="2"><span class="yardname">${n}</span><br>${a} · ${p}</th></tr>` +
+  rows.map(r=>`<tr><th>${r}</th><td></td></tr>`).join("") + `</table>`);
+</script>
+</div>
+<p style="margin-top:7pt;color:#555;font-size:8.5pt">Compare yards on the total for all 4.5 bd ft, not only the per-foot price. Contacts are from online directories; confirm hours before driving.</p>
+</body></html>
