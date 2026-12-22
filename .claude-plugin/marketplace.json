@@ -58,6 +58,12 @@
       "source": "./plugins/savings-proof",
       "description": "/savings opens the Savings Proof pane: every token the other mods saved, with today's and this chat's totals",
       "version": "0.2.0"
+    },
+    {
+      "name": "washi",
+      "source": "./plugins/washi",
+      "description": "A restrained Japanese paper theme: warm washi surfaces, sumi-ink text, serif reading type and a choice of traditional accents (persimmon, ai-iro, matcha, fuji or custom)",
+      "version": "0.1.0"
     }
   ]
 }
