@@ -232,12 +232,32 @@ def spline():
                {'parts': [names[1]], 'vis': [[0, False], [cross[0], True], [cross[1], False]]},
                {'parts': [names[2]], 'vis': [[0, False], [cross[1], True], [cross[2], False]]},
                {'parts': [names[3]], 'vis': [[0, False], [cross[2], True]]}]
-    anim = dict(duration=17.5, tracks=tracks,
-                cam=[{'t': 0, 'pos': [-18, 17, 17], 'target': [-1, 0, 4.0]}, {'t': 17.5, 'pos': [-8, 21, 13], 'target': [1, 0, 3.6]}],
+    # finale: the finished Inro on the table beside the jig, 12 maple keys planed flush
+    FX, FY = 1.0, 3.5
+    kl = 0.25 * S2
+    tri = {(0, 0): [(0, 0), (kl, 0), (0, kl)], (L, 0): [(L, 0), (L, kl), (L - kl, 0)],
+           (L, W): [(L, W), (L - kl, W), (L, W - kl)], (0, W): [(0, W), (0, W - kl), (kl, W)]}
+    fin_ops = [('add', box(FX, FY, 0, FX + L, FY + W, 1.75))]
+    key_ops = []
+    for c, pts in tri.items():
+        P = [(FX + x, FY + y) for x, y in pts]
+        for h in heights:
+            fin_ops.append(('cut', S('z', h - 1/16, 1/8, poly(P))))
+            key_ops.append(('add', S('z', h - 1/16, 1/8, poly(P))))
+    ps.append(part('Finished Inro case (cherry)', 'cherry', fin_ops, anim_only=True))
+    ps.append(part('Finished Inro keys (maple)', '#efe0bd', key_ops, anim_only=True))
+    T4 = t3 + 3.8
+    tracks.append({'parts': ['Finished Inro case (cherry)', 'Finished Inro keys (maple)'], 'vis': [[0, False], [T4, True]]})
+    tracks.append({'parts': ['Saw blade, 1/8 kerf'], 'vis': [[0, True], [T4, False]]})   # blade lowered after the last cut
+    anim = dict(duration=23.5, tracks=tracks,
+                cam=[{'t': 0, 'pos': [-18, 17, 17], 'target': [-1, 0, 4.0]}, {'t': T4, 'pos': [-8.6, 20.7, 13.2], 'target': [.9, 0, 3.6]},
+                     {'t': T4 + 2.4, 'pos': [11, 17, 10], 'target': [FX + L / 2, FY + W / 2, .9]},
+                     {'t': 23.5, 'pos': [16, 14.5, 8.5], 'target': [FX + L / 2, FY + W / 2, .9]}],
                 captions=[[0, 1.6, 'Keyed-miter cradle: the glued Inro case rides corner-down past the blade'],
                           [1.6, 5.5, 'Bottom against the back plate: top key slot (lid), 1/4 deep'],
                           [5.5, 10.9, 'Drop in the 3/4 spacer: middle slot'],
-                          [10.9, 17.5, '1 1/8 spacer: low slot. Fence never moves, so all 12 slots match']])
+                          [10.9, T4, '1 1/8 spacer: low slot. Fence never moves, so all 12 slots match'],
+                          [T4, 23.5, 'Finished: 12 maple keys glued in and planed flush on every corner']])
     return dict(key='spline', title='Keyed-miter spline cradle (Inro)', parts=ps, anim=anim)
 
 # =====================================================================
