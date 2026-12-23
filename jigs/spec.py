@@ -233,7 +233,7 @@ def spline():
                {'parts': [names[2]], 'vis': [[0, False], [cross[1], True], [cross[2], False]]},
                {'parts': [names[3]], 'vis': [[0, False], [cross[2], True]]}]
     anim = dict(duration=17.5, tracks=tracks,
-                cam=[{'t': 0, 'pos': [-18, -17, 17], 'target': [-1, 0, 4.0]}, {'t': 17.5, 'pos': [-8, -21, 13], 'target': [1, 0, 3.6]}],
+                cam=[{'t': 0, 'pos': [-18, 17, 17], 'target': [-1, 0, 4.0]}, {'t': 17.5, 'pos': [-8, 21, 13], 'target': [1, 0, 3.6]}],
                 captions=[[0, 1.6, 'Keyed-miter cradle: the glued Inro case rides corner-down past the blade'],
                           [1.6, 5.5, 'Bottom against the back plate: top key slot (lid), 1/4 deep'],
                           [5.5, 10.9, 'Drop in the 3/4 spacer: middle slot'],
