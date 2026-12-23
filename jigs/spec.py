@@ -563,7 +563,137 @@ def setup():
     return dict(key='setup', title='Setup blocks', parts=ps, anim=None,
                 labels=[[.875 * i + .4375, .625, s] for i, (_, s) in enumerate(steps)], steps=[h for h, _ in steps])
 
+# =====================================================================
+# FINISHED PIECES (animation endings)
+# =====================================================================
+def fin_inro(cx, cy, pre='Fin Inro'):
+    """Closed cherry Inro, 12 maple keys planed flush. Centred on (cx, cy), bottom at z=0."""
+    x0, y0, kl = cx - HX, cy - HY, 0.25 * S2
+    tri = [[(0, 0), (kl, 0), (0, kl)], [(L, 0), (L, kl), (L - kl, 0)], [(L, W), (L - kl, W), (L, W - kl)], [(0, W), (0, W - kl), (kl, W)]]
+    case, keys = [('add', box(x0, y0, 0, x0 + L, y0 + W, 1.75))], []
+    for pts in tri:
+        P = poly([(x0 + x, y0 + y) for x, y in pts])
+        for h in (1.5625, 0.8125, 0.4375):
+            case.append(('cut', S('z', h - 1/16, 1/8, P))); keys.append(('add', S('z', h - 1/16, 1/8, P)))
+    return [part(pre + ' case (cherry)', 'cherry', case, anim_only=True), part(pre + ' keys (maple)', '#efe0bd', keys, anim_only=True)]
+
+def fin_sashi(cx, cy, pre='Fin Sashi'):
+    """Ash Sashi with its sliding lid and eight walnut pegs."""
+    ps = [offset_part(p, cx, cy, 0) for p in sashi_case(pre)]
+    for p in ps: p['anim_only'], p['ref'], p['fusion'] = True, False, False
+    ps.append(part(pre + ' lid (ash)', '#e6d3a8', [('add', box(cx - HX + T, cy - HY + T, 1.25, cx + HX, cy + HY - T, 1.5))], anim_only=True))
+    pegs = []
+    for sx in (1, -1):
+        for sy in (1, -1):
+            for z in (.5, 1.0):
+                y0, y1 = sorted((cy + sy * (HY - .3), cy + sy * (HY + .004)))
+                pegs.append(('add', cyl_y(cx + sx * (HX - 5/32), z, 1/16, y0, y1)))
+    ps.append(part(pre + ' pegs (walnut)', 'walnut', pegs, anim_only=True))
+    return ps
+
+def fin_kumiko(cx, cy, pre='Fin Kumiko'):
+    """Walnut Kumiko: 1/4 box joints (end pieces a shade darker), lid with window, ledge and a maple lattice."""
+    H = 1.25
+    bands = [(i * .25, (i + 1) * .25) for i in range(5)]
+    side_ops, end_ops = [], []
+    for sy in (1, -1):
+        y0, y1 = sorted((cy + sy * (HY - T), cy + sy * HY))
+        side_ops.append(('add', box(cx - HX, y0, 0, cx + HX, y1, H)))
+        for sx in (1, -1):
+            x0, x1 = sorted((cx + sx * (HX - T), cx + sx * HX))
+            for i, (z0, z1) in enumerate(bands):
+                if i % 2: side_ops.append(('cut', box(x0, y0, z0, x1, y1, z1))); end_ops.append(('add', box(x0, y0, z0, x1, y1, z1)))
+    for sx in (1, -1):
+        x0, x1 = sorted((cx + sx * (HX - T), cx + sx * HX))
+        end_ops.append(('add', box(x0, cy - HY + T, 0, x1, cy + HY - T, H)))
+    ps = [part(pre + ' sides (walnut)', '#6b4630', side_ops, anim_only=True),
+          part(pre + ' ends (walnut)', '#3a2114', end_ops, anim_only=True),
+          part(pre + ' bottom (walnut)', 'walnut', [('add', box(cx - HX + T, cy - HY + T, 0, cx + HX - T, cy + HY - T, .25))], anim_only=True)]
+    zt = H + .375
+    lid = [('add', box(cx - HX, cy - HY, H, cx + HX, cy + HY, zt)),
+           ('cut', box(cx - 4.25, cy - .625, zt - 7/32, cx + 4.25, cy + .625, zt + .1)),
+           ('cut', box(cx - 4.125, cy - .5, H - .1, cx + 4.125, cy + .5, zt + .1))]
+    ps.append(part(pre + ' lid (walnut)', 'walnut', lid, anim_only=True))
+    # lattice: border plus a triangle grid (the base of asanoha), 3/32 strips, 3/16 tall, on the ledge
+    za, zb, w = zt - 7/32, zt - 1/32, 3/64
+    lat = [('add', box(cx - 4.25, cy - .625, za, cx + 4.25, cy - .5, zb)), ('add', box(cx - 4.25, cy + .5, za, cx + 4.25, cy + .625, zb)),
+           ('add', box(cx - 4.25, cy - .625, za, cx - 4.125, cy + .625, zb)), ('add', box(cx + 4.125, cy - .625, za, cx + 4.25, cy + .625, zb)),
+           ('add', box(cx - 4.125, cy - w, za, cx + 4.125, cy + w, zb))]
+    h, s = .5, .5 * 2 / math.sqrt(3)
+    dx = h / math.tan(math.radians(60))
+    k = -8
+    while k * s <= 8.25:
+        xc = -4.125 + k * s
+        for sgn in (1, -1):
+            a, b = (xc - sgn * dx, -h), (xc + sgn * dx, h)
+            if min(a[0], b[0]) >= -4.125 and max(a[0], b[0]) <= 4.125:
+                nx, ny = -(b[1] - a[1]), (b[0] - a[0]); n = math.hypot(nx, ny); nx, ny = nx / n * w, ny / n * w
+                lat.append(('add', S('z', za, zb - za, poly([(cx + a[0] + nx, cy + a[1] + ny), (cx + b[0] + nx, cy + b[1] + ny),
+                                                            (cx + b[0] - nx, cy + b[1] - ny), (cx + a[0] - nx, cy + a[1] - ny)]))))
+        k += 1
+    ps.append(part(pre + ' lattice (maple)', '#efe0bd', lat, anim_only=True))
+    return ps
+
+def smooth_(x): return x * x * (3 - 2 * x)
+def cam_value(keys, t):
+    if t <= keys[0]['t']: return keys[0]['pos'], keys[0]['target']
+    for a, b in zip(keys, keys[1:]):
+        if a['t'] <= t <= b['t']:
+            f = smooth_((t - a['t']) / (b['t'] - a['t']))
+            return ([a['pos'][i] + (b['pos'][i] - a['pos'][i]) * f for i in range(3)],
+                    [a['target'][i] + (b['target'][i] - a['target'][i]) * f for i in range(3)])
+    return keys[-1]['pos'], keys[-1]['target']
+
+def add_finale(jig, pieces, caption, d=14.0, hold=6.5, lift=.55, zt=.9):
+    """Cut to the finished piece(s): the jig fades out, the pieces appear on a display board and the camera turns around them."""
+    an = jig['anim']
+    T4 = an['duration'] - .4
+    names = [p['name'] for p in jig['parts']]
+    def off(p): return (p.get('xform') or {'t': [0, 0, 0]})['t']
+    xs = [pt[0] + off(p)[0] for p in pieces for op in p['ops'] if op[1]['plane'] == 'z' for pt in (op[1]['shape'].get('poly') or [])]
+    ys = [pt[1] + off(p)[1] for p in pieces for op in p['ops'] if op[1]['plane'] == 'z' for pt in (op[1]['shape'].get('poly') or [])]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    board = part('Fin display board', '#e2d8c4', [('add', S('z', -.5, .5, rrect(cx, cy, max(xs) - min(xs) + 3, max(ys) - min(ys) + 3, .3)))], anim_only=True)
+    pieces = [board] + pieces
+    seen = set()
+    for tr in an['tracks']:
+        if 'vis' in tr:
+            tr['vis'] = [v for v in tr['vis'] if v[0] < T4] + [[T4, False]]; seen.update(tr['parts'])
+    rest = [n for n in names if n not in seen]
+    if rest: an['tracks'].append({'parts': rest, 'vis': [[0, True], [T4, False]]})
+    an['tracks'].append({'parts': [p['name'] for p in pieces], 'vis': [[0, False], [T4, True]]})
+    jig['parts'] += pieces
+    D = T4 + hold
+    pos, tgt = cam_value(an['cam'], T4)
+    tg = [cx, cy, zt]
+    an['cam'] = [k for k in an['cam'] if k['t'] < T4] + [{'t': T4, 'pos': pos, 'target': tgt},
+        {'t': T4 + .05, 'pos': [cx - .5 * d, cy - .85 * d, lift * d], 'target': tg},
+        {'t': D, 'pos': [cx + .5 * d, cy - .85 * d, (lift - .08) * d], 'target': tg}]
+    an['captions'] = [[a, min(b, T4), c] for a, b, c in an['captions'] if a < T4] + [[T4, D, caption]]
+    an['duration'] = D
+    return jig
+
+def finales(J):
+    J = {j['key']: j for j in J}
+    def at(key):   # centre the pieces on the last camera target
+        t = J[key]['anim']['cam'][-1]['target']; return t[0], t[1]
+    x, y = at('glueup')
+    add_finale(J['glueup'], fin_sashi(x, y + 3.4) + fin_inro(x, y) + fin_kumiko(x, y - 3.4),
+               'Finished: Sashi, Inro and Kumiko, all glued square in the same frame', d=21)
+    x, y = at('shooting')
+    add_finale(J['shooting'], fin_sashi(x, y + 1.8) + fin_inro(x, y - 1.8), 'Finished: square Sashi ends and tight Inro miters', d=20)
+    x, y = at('boxjoint')
+    add_finale(J['boxjoint'], fin_kumiko(x, y), 'Finished: the Kumiko, 1/4 in box joints at every corner', d=14)
+    x, y = at('pegs')
+    add_finale(J['pegs'], fin_sashi(x, y - 1.8) + fin_kumiko(x, y + 1.8),
+               'Finished: walnut pegs centred in the Sashi ends (the Kumiko pegs sit underneath)', d=21)
+    x, y = at('lidfix')
+    add_finale(J['lidfix'], fin_kumiko(x, y), 'Finished: the Kumiko lid, window and ledge centred, lattice in place', d=12.5)
+    x, y = at('kumiko')
+    add_finale(J['kumiko'], fin_kumiko(x, y), 'Finished: the kumiko lattice set into the Kumiko lid', d=11, lift=.75, zt=1.4)
+
 JIGS = [glueup(), shooting(), spline(), boxjoint(), pegs(), lidfix(), kumiko(), setup()]
+finales(JIGS)
 
 if __name__ == '__main__':
     json.dump(JIGS, open('jigs.json', 'w'))
