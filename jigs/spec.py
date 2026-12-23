@@ -282,7 +282,7 @@ def boxjoint():
                {'parts': [kn[1]], 'vis': [[0, False], [c1, True], [c2, False]]},
                {'parts': [kn[2]], 'vis': [[0, False], [c2, True]]}]
     anim = dict(duration=12.5, tracks=tracks,
-                cam=[{'t': 0, 'pos': [7, -9, 8], 'target': [0, 0.5, 1.2]}, {'t': 12.5, 'pos': [-6, -10, 7], 'target': [0, 0.6, 1.0]}],
+                cam=[{'t': 0, 'pos': [8, 12, 10], 'target': [0, 0.2, 1.2]}, {'t': 12.5, 'pos': [-7, 13, 9], 'target': [0, 0.2, 1.0]}],
                 captions=[[0, 1.8, 'Box-joint sled: 1/4 in fingers for the Kumiko corners'],
                           [1.8, 5.2, 'End pieces start with the 1/4 spacer: first slot right at the edge'],
                           [5.2, 7.6, 'Drop the slot over the key: the next cut lands exactly 1/4 over'],
@@ -507,8 +507,8 @@ def kumiko():
         {'parts': ['SB strip, 30 deg end'], 'vis': [[0, False], [8.2, True]]},
     ]
     anim = dict(duration=14, tracks=tracks,
-                cam=[{'t': 0, 'pos': [3, -7, 5], 'target': [6.5, -.6, -.2]}, {'t': 6.0, 'pos': [8, -7, 5], 'target': [7, -.6, -.2]},
-                     {'t': 6.6, 'pos': [6, OY - 8, 6], 'target': [10, OY - 1.6, .9]}, {'t': 14, 'pos': [8, OY - 7.5, 5], 'target': [10.5, OY - 1.6, .9]}],
+                cam=[{'t': 0, 'pos': [1, -13, 10], 'target': [7, -.4, 0]}, {'t': 6.0, 'pos': [11, -13, 10], 'target': [7, -.4, 0]},
+                     {'t': 6.9, 'pos': [3, OY - 15, 14], 'target': [10, OY - .8, .9]}, {'t': 14, 'pos': [13, OY - 15, 14], 'target': [10.5, OY - .8, .9]}],
                 captions=[[0, 6.2, 'Kumiko strips: plane until the sole rides the board. Every strip identical'],
                           [6.2, 10.5, 'Angle jig on the shooting board: 30 deg face trims the strip end'],
                           [10.5, 14, 'Jig A: 30 and 60 deg (asanoha pieces). Jig B: 45 and 90 deg (frame)']])
