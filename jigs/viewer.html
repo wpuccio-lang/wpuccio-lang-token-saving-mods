@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #efe9de; font-family: Georgia, 'Times New Roman', serif; }
+  #c { position: absolute; inset: 0; }
+  #title { position: absolute; left: 34px; top: 26px; color: #22382c; font-size: 25px; letter-spacing: .3px; }
+  #title small { display: block; font-size: 14px; color: #7a6a4a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; font-family: Helvetica, Arial, sans-serif; }
+  #cap { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); max-width: 1100px; background: rgba(34,56,44,.92);
+         color: #f3ede0; font-family: Helvetica, Arial, sans-serif; font-size: 22px; padding: 12px 22px; border-radius: 6px; border-bottom: 3px solid #a8843e; white-space: nowrap; }
+</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<div id="title"><small>Pa's Treasures &middot; chopstick case jigs</small><span id="tt"></span></div>
+<div id="cap"></div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1280, 720, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#efe9de');
+const camera = new THREE.PerspectiveCamera(32, 1280 / 720, 0.2, 400);
+camera.up.set(0, 0, 1);
+scene.add(new THREE.HemisphereLight(0xfff8ee, 0x8a7d68, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.1);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+scene.add(sun); scene.add(sun.target);
+const fill = new THREE.DirectionalLight(0xfff1dd, 0.55); fill.position.set(-20, -10, 12); scene.add(fill);
+const objs = {};
+window.load = async (key) => {
+  const d = await (await fetch(`scene_${key}.json`)).json();
+  document.getElementById('tt').textContent = d.title;
+  const box = new THREE.Box3();
+  for (const p of d.parts) {
+    let g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p.v, 3));
+    g.setIndex(p.f);
+    g = toCreasedNormals(g, Math.PI / 7);
+    const metal = /steel|bit|blade|bolt|chuck|collet|fence$|Rip/i.test(p.name) && !/Fence,/.test(p.name);
+    const mat = new THREE.MeshStandardMaterial({ color: p.color, roughness: metal ? 0.35 : 0.78, metalness: metal ? 0.6 : 0.0 });
+    const mesh = new THREE.Mesh(g, mat); mesh.castShadow = true; mesh.receiveShadow = true;
+    const eg = new THREE.EdgesGeometry(new THREE.BufferGeometry().setAttribute('position', g.getAttribute('position')).setIndex(null), 28);
+    const grp = new THREE.Group(); grp.matrixAutoUpdate = false;
+    grp.add(mesh);
+    grp.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x2b2419, transparent: true, opacity: 0.35 })));
+    scene.add(grp); objs[p.name] = grp;
+    if (!/table|Rip fence|blade|bit|chuck|Spindle|collet/i.test(p.name)) { g.computeBoundingBox(); box.union(g.boundingBox); }
+  }
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const zmin = Math.min(box.min.z, -1.0) - 0.002;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.position.set(c.x, c.y, zmin); ground.receiveShadow = true; scene.add(ground);
+  const r = Math.max(s.x, s.y, 8) * 0.9 + 6;
+  sun.position.set(c.x + 10, c.y - 14, c.z + 26); sun.target.position.copy(c);
+  const sc = sun.shadow.camera; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 1; sc.far = 90; sc.updateProjectionMatrix();
+  window.frames_ = d.frames;
+  return d.frames.length;
+};
+window.show = (i) => {
+  const f = window.frames_[i];
+  for (const [n, o] of Object.entries(objs)) {
+    o.visible = !f.h.includes(n);
+    const m = f.m[n];
+    if (m) o.matrix.set(...m); else o.matrix.identity();
+  }
+  camera.position.set(...f.cam[0]); camera.lookAt(new THREE.Vector3(...f.cam[1]));
+  document.getElementById('cap').textContent = f.cap;
+  renderer.render(scene, camera);
+  return true;
+};
+window.ready = true;
+</script></body></html>
