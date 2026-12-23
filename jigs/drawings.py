@@ -32,10 +32,11 @@ def frac(x, unit='"'):
     return (f'{w} ' if w else '') + f'{r.numerator}/{r.denominator}{unit}'
 
 MESH = {}
-def meshes(key, names=None, pred=None):
+def meshes(key, names=None, pred=None, refs=()):
     out = []
     for p in JIGS[key]['parts']:
-        if not p['fusion'] or p['ref']: continue
+        if p['name'] in refs: pass
+        elif not p['fusion'] or p['ref']: continue
         if names and not any(n in p['name'] for n in names): continue
         if pred and not pred(p['name']): continue
         if p['name'] + key not in MESH:
@@ -45,10 +46,10 @@ def meshes(key, names=None, pred=None):
     return out
 
 class View:
-    def __init__(self, sheet, key, kind, scale, X, Y, names=None, pred=None, hidden=True, crop=None, label=None, margin=0.06, ldy=.22):
+    def __init__(self, sheet, key, kind, scale, X, Y, names=None, pred=None, hidden=True, crop=None, label=None, margin=0.06, ldy=.22, refs=()):
         self.sheet, self.scale, self.X, self.Y = sheet, scale, X, Y
         self.R, self.U, self.D = (BASIS[kind] if isinstance(kind, str) else iso_basis(kind))
-        self.ms = meshes(key, names, pred)
+        self.ms = meshes(key, names, pred, refs)
         P = np.vstack([m[0] for m in self.ms])
         u, v, w = P @ np.array(self.R), P @ np.array(self.U), P @ np.array(self.D)
         if crop:   # (u0, u1, v0, v1) in model units
@@ -270,6 +271,7 @@ s.column([
     'Wax the fences, cauls and base, or cover them with packing tape, so glue releases.',
     'Use: case against the back and end fences, caul on the front and open end, then tap the wedges in. Light taps only: the 1:8 slope multiplies force about 8 times.',
     'Fits all three cases (10 1/2 × 2 3/8). Measure the diagonals after wedging: equal within 1/64.',
+    'The wedges take up about ±1/16 in case width. The Inrō (1 3/4 tall) stands above the 1 1/4 fences: keep it flat on the base; if the top edge opens, use 1 3/4 tall cauls.',
 ])
 
 # =====================================================================
@@ -277,37 +279,40 @@ s.column([
 # =====================================================================
 s = sheet('J3', 'Shooting board, 45° donkey-ear ramp', 'Birch ply · quartersawn oak')
 K = 'shooting'
-top = View(s, K, 'top', 1/4, 3.35, 1.95, label='TOP VIEW · 1/4" = 1"', ldy=.5)
+top = View(s, K, 'top', 1/4, 3.35, 1.97, label='TOP VIEW · 1/4" = 1"', ldy=.33)
 s.dim(top, (0, 4.625, 0), (20, 4.625, 0), 'h', -.22)
 s.dim(top, (20, -4.625, 0), (20, 4.625, 0), 'v', .45)
 s.dim(top, (20, -4.625, 0), (20, -2, 0), 'v', .2)
 s.dim(top, (0, -4.625, 0), (16, -4.625, 0), 'h', .2)
 s.dim(top, (16, -4.625, 0), (17, -4.625, 0), 'h', .2)
 s.dim(top, (12.75, .75, 0), (16, .75, 0), 'h', -.62)
-s.text(2.3, 2.95, 'Plane rides here, along the bed edge', .075, anchor='middle', italic=True)
-fr = View(s, K, 'front', 1/4, 3.35, 4.5, label='FRONT VIEW · 1/4" = 1"')
+s.text(2.3, 2.97, 'Plane rides here, along the bed edge', .075, anchor='middle', italic=True)
+fr = View(s, K, 'front', 1/4, 3.35, 4.6, label='FRONT VIEW · 1/4" = 1"', ldy=.14)
 s.dim(fr, (20, 0, -.75), (20, 0, 0), 'v', .2, tpos=fr.p((20, 0, -.75))[1] + .2)
 s.dim(fr, (20, 0, 0), (20, 0, .75), 'v', .45, tpos=fr.p((20, 0, .75))[1] - .2)
 s.dim(fr, (17, 0, .75), (17, 0, 2.25), 'v', .2)
-lv = View(s, K, 'left', 3/8, 2.6, 6.45, label='END VIEW FROM THE LEFT · 3/8" = 1"', ldy=.5)
-s.dim(lv, (0, .75, .75), (0, .75, 3.48), 'v', .2, text='2 23/32"')
-s.dim(lv, (0, -4.625, -.75), (0, -2, -.75), 'h', .25)
-s.note(lv, (0, -.6, 2.1), -.6, -.35, '45° ramp face,\n2 23/32" legs')
-View(s, K, (1, -1.2, 1.0), .095, 5.55, 6.45, hidden=False, label='ISOMETRIC')
+s.dim(fr, (12.75, 0, .75), (12.75, 0, 5.75), 'v', -.2, text='5"')
+lv = View(s, K, 'left', 1/4, 2.6, 6.75, label='END VIEW FROM THE LEFT · 1/4" = 1"', ldy=.42)
+s.dim(lv, (0, 3.03125, .75), (0, 3.03125, 5.75), 'v', -.2, text='5"')
+s.dim(lv, (0, -1.96875, .75), (0, 3.03125, .75), 'h', -.15, at=lv.Y - lv.hIn / 2 - .12, text='5"')
+s.dim(lv, (0, -4.625, -.75), (0, -2, -.75), 'h', .22)
+s.note(lv, (0, .5, 3.22), .55, -.45, '45° ramp face,\n5" legs')
+View(s, K, (1, -1.2, 1.0), .085, 5.55, 6.55, hidden=False, label='ISOMETRIC, INRŌ SIDE ON THE RAMP', refs=['Workpiece: Inro side (cherry)'])
 s.column([
     (1, 'Base, Baltic birch ply', '3/4 × 9 1/4 × 20'),
     (1, 'Bed, Baltic birch ply', '3/4 × 6 5/8 × 20'),
     (1, 'Fence, quartersawn oak', '1 × 1 1/2 × 6 5/8'),
-    (1, 'Ramp, oak, 45° triangle', '2 23/32 legs × 3 1/4'),
+    (1, 'Ramp, oak or glued-up birch, 45°', '5 legs × 3 1/4'),
     ('–', '#8 × 1 1/4 screws, glue', ''),
 ], [
     'The bed edge is the plane track: joint it dead straight before gluing the bed to the base.',
     'Fence exactly 90° to the bed edge. Shoot a test piece, flip it and check against a square; shim or plane the fence until it is perfect.',
     'Fence: glue and screw from below, then cut a kerf into its front end by running the plane once.',
-    'The ramp drops in against the fence for Inrō miters, with the long point (outside face) down. Its toe stops 1/64 short of the bed edge so the plane sole never hits it.',
+    'The ramp drops in against the fence for Inrō miters, with the long point (outside face) down. Its toe stops 1/32 short of the bed edge so the plane sole never hits it. The 5 in legs carry 7 in of the 10 1/2 side; press down near the cut.',
     'Two screws through the ramp into the bed, no glue, so it lifts out for square work.',
     'Wax the plane track and the plane sole. Keep the iron sharp and set fine.',
     'Use: Sashi and Kumiko ends square to length; Inrō sides and ends to a crisp 45°.',
+    'Check the ramp face with a 45° drafting triangle before the first screw goes in.',
 ])
 
 # =====================================================================
@@ -316,42 +321,48 @@ s.column([
 s = sheet('J4', 'Keyed-miter spline cradle (Inrō)', 'Birch ply · oak · hard maple spacers')
 K = 'spline'
 core = lambda n: not n.startswith('Spacer')
-bk = View(s, K, 'back', 3/8, 2.35, 2.3, pred=core, label='VIEW FROM THE BLADE SIDE · 3/8" = 1"', ldy=.45)
-s.dim(bk, (4.5, 1.75, 0), (-4.5, 1.75, 0), 'h', .2)
-s.dim(bk, (3, 1.75, 3), (-3, 1.75, 3), 'h', -.6)
-s.dim(bk, (-4.5, 1.75, 0), (-4.5, 1.75, .5), 'v', .15)
-s.dim(bk, (0, 1.75, 0), (0, 1.75, 1.0), 'v', 1.25, text='1" trough')
-s.dim(bk, (-3, 1.75, 0), (-3, 1.75, 3), 'v', .35)
-s.dim(bk, (3, 1.75, 0), (3, 1.75, 4), 'v', -.35)
-s.dim(bk, (.5, 1.75, 0), (.5, 1.75, 5.25), 'v', -1.05)
-s.dim(bk, (2, 1.75, 3), (3, 1.75, 3), 'h', -.2)
-s.note(bk, (-1.0, 1.75, 2.0), .9, -.4, '90° V')
-sd = View(s, K, 'right', 3/8, 5.45, 2.3, pred=core, label='SIDE VIEW · 3/8" = 1"', ldy=.75)
+bk = View(s, K, 'back', 1/4, 2.75, 1.95, pred=core, label='VIEW FROM THE BLADE SIDE · 1/4" = 1"', ldy=.5)
+s.dim(bk, (4.5, 1.75, 0), (-9.75, 1.75, 0), 'h', .2)
+s.dim(bk, (3, 1.75, 5.5), (-5.25, 1.75, 5.5), 'h', -.5)
+s.dim(bk, (-9.75, 1.75, 0), (-9.75, 1.75, .5), 'v', .15)
+s.dim(bk, (-9.75, 1.75, 0), (-9.75, 1.75, 2.0), 'v', .42)
+s.dim(bk, (-5.25, 1.75, 2.0), (-9.75, 1.75, 2.0), 'h', -.15)
+s.dim(bk, (-5.25, 1.75, 0), (-5.25, 1.75, 5.5), 'v', 0, at=bk.X + bk.wIn / 2 + .7)
+s.dim(bk, (3, 1.75, 0), (3, 1.75, 3), 'v', -.22)
+s.dim(bk, (4.5, 1.75, 0), (4.5, 1.75, 6.75), 'v', -.25)
+s.dim(bk, (2, 1.75, 3), (3, 1.75, 3), 'h', -.15)
+s.note(bk, (-1.5, 1.75, 2.5), .55, -.75, '90° V')
+s.note(bk, (-7.5, 1.75, 1.2), -.05, 1.17, 'Blade guard block')
+sd = View(s, K, 'right', 1/4, 6.05, 1.95, pred=core, label='SIDE VIEW · 1/4" = 1"', ldy=.85)
 s.dim(sd, (0, -2.875, 0), (0, 1.75, 0), 'h', .2)
-s.dim(sd, (0, -2.875, 0), (0, 0, 0), 'h', .48, text='2 7/8" to blade')
-s.dim(sd, (0, -2.3125, 4), (0, -1.5625, 4), 'h', -.5)
-s.dim(sd, (0, -1.5625, 3.0), (0, 1.75, 3.0), 'h', -.2)
+s.dim(sd, (0, -2.875, 0), (0, 0, 0), 'h', .48, text='2 7/8"')
+s.text(sd.X - .1, sd.Y + sd.hIn / 2 + .62, 'fence to blade', .07, anchor='middle', italic=True)
+s.dim(sd, (0, -2.3125, 6.75), (0, -1.5625, 6.75), 'h', -.2)
+s.dim(sd, (0, -1.5625, 5.5), (0, 1.75, 5.5), 'h', -.2)
 s.note(sd, (0, -2.875, .25), -.15, .55, 'Rides the rip fence')
-tp = View(s, K, 'top', 3/8, 2.35, 5.3, pred=core, label='TOP VIEW · 3/8" = 1"', ldy=.45)
-s.note(tp, (-4.0, 0, .5), .0001, 1.15, 'Kerf: cut through on the first pass')
-sp = View(s, K, 'front', 1/2, 5.35, 5.3, names=['Spacer'], label='DIAMOND SPACERS · 1/2" = 1"')
-s.text(5.35, 6.25, 'Square 1 1/2 × 1 1/2, stood on a corner.', .075, anchor='middle')
-s.text(5.35, 6.38, '3/4 thick = middle key · 1 1/8 thick = low key', .075, anchor='middle')
+tp = View(s, K, 'top', 1/4, 2.75, 4.75, pred=core, label='TOP VIEW · 1/4" = 1"', ldy=.45)
+s.note(tp, (-3.0, 0, .5), .0001, .85, 'Kerf: cut through on the first pass')
+sp = View(s, K, 'front', 3/8, 5.8, 4.85, names=['Spacer'], label='DIAMOND SPACERS · 3/8" = 1"')
+s.text(5.8, 5.62, 'Square 1 1/2 × 1 1/2, stood on a corner.', .075, anchor='middle')
+s.text(5.8, 5.75, '3/4 thick = middle key · 1 1/8 thick = low key', .075, anchor='middle')
+View(s, K, (-1, 1.4, .9), .12, 3.4, 6.95, pred=core, hidden=False, label='ISOMETRIC, CASE IN THE V', ldy=.12,
+     refs=['Workpiece: Inro closed case (cherry), 0 slots'])
 s.column([
-    (1, 'Carriage base, Baltic birch', '1/2 × 4 5/8 × 9'),
-    (1, 'V cradle, oak (90° V)', '3 5/16 × 2 1/2 × 6'),
-    (1, 'Back plate, Baltic birch', '3/4 × 3 1/2 × 6'),
+    (1, 'Carriage base, Baltic birch', '1/2 × 4 5/8 × 14 1/4'),
+    (1, 'V cradle, glued-up birch or oak', '3 5/16 × 5 × 8 1/4'),
+    (1, 'Back plate, Baltic birch', '3/4 × 5 × 8 1/4'),
     (1, 'Handle, oak', '3/4 × 1 × 1 1/4'),
+    (1, 'Blade guard block, oak', '1 1/2 × 2 × 4 1/2'),
     (1, 'Spacer, maple (middle key)', '3/4 × 1 1/2 × 1 1/2'),
     (1, 'Spacer, maple (low key)', '1 1/8 × 1 1/2 × 1 1/2'),
     ('–', '#8 × 1 1/4 screws, glue', ''),
 ], [
     'Glue and screw the cradle and back plate to the base BEFORE the first cut: the kerf splits the base and cradle in two.',
-    'V cradle: two 45° bevels meeting 1 in above the table. Check with a 90° square in the V.',
+    'V cradle: two 45° faces meeting 1 in above the table. The long face (4 1/2 out, 5 1/2 tall) carries the 10 1/2 side so the case sits on its own; the short face takes the end. Check with a 90° square in the V.',
     'Fence: 2 7/8 from the fence to the blade centre. Blade 1 1/4 above the table (1/4 into the case corner, for a 1/4 deep slot). Never move the fence between cuts.',
     'Case corner-down in the V, bottom against the back plate: cut = high key (1 9/16 from the bottom, in the lid).',
     'Add the 3/4 spacer behind the case: middle key (13/16). Use the 1 1/8 spacer: low key (7/16).',
-    'Cut all four corners at one setting before changing spacers. Push past the blade with the handle, lift off, return.',
+    'Cut all four corners at one setting before changing spacers. Push with the handle until the blade is buried in the guard block (clamp a stop on the rip fence there; 4 1/2 long covers the whole exposed arc of a 10 in blade), lift the case off, return.',
     'Use a flat-top 1/8 rip blade for square-bottomed slots.',
 ])
 
@@ -393,6 +404,7 @@ s.column([
     'Workpiece in front of the fence, fence behind: the bit exits into the fence, so no tear-out on the walnut.',
     'Ends: first cut with the spacer stick between key and work (slot right at the edge). Sides: start against the key with no spacer. Then hop each new slot over the key.',
     'Make a test corner in poplar first. Too tight: shave the key side; too loose: new key.',
+    'The 10 1/2 sides stand 6 1/2 above the 4 in fence: clamp each piece to the fence (toggle or spring clamp) for every cut. Mark the bottom edge on every piece and always register it on the key.',
 ])
 
 # =====================================================================
@@ -415,6 +427,7 @@ kt = View(s, K, 'top', SC, 4.85, 2.3, names=['Kumiko', 'K+', 'K-'], label='KUMIK
 s.dim(kt, (3.25, OY + 1.5625, 1.75), (5.625, OY + 1.5625, 1.75), 'h', -.2)
 s.dim(kt, (5.625, OY - 1.5625, 1.75), (5.625, OY + 1.5625, 1.75), 'v', .25)
 s.dim(kt, (5.09375, OY - 1.03125, 1.75), (5.09375, OY + 1.03125, 1.75), 'v', 0, at=kt.X - kt.wIn / 2 - .2)
+s.dim(kt, (3.25, OY - 1.1953125, 1.75), (3.25, OY + 1.1953125, 1.75), 'v', 0, at=kt.X - kt.wIn / 2 - .5, text='2 25/64" lips')
 kf = View(s, K, 'front', SC, 4.85, 4.75, names=['Kumiko', 'K+', 'K-'], label='KUMIKO CAP · FRONT · 0.65 SCALE')
 s.dim(kf, (5.625, OY, .75), (5.625, OY, 1.75), 'v', .2)
 s.dim(kf, (3.25, OY, 1.25), (3.25, OY, 1.75), 'v', -.2)
@@ -429,7 +442,7 @@ s.column([
     'Sashi cap: inside width 2 25/64 = case + 1/64. Holes 5/32 in from the inside end face, at 1/2 and 1 above the bottom.',
     'Drill the 5/32 bushing holes on the drill press with the cap clamped square; glue the brass tubes in flush with CA or epoxy.',
     'Sashi: the cap drops over either end of the glued case. Drill 1/8 × 11/16 deep through each bushing (tape flag on the bit): the hole crosses the end grain of the end piece. Four pegs per end.',
-    'Kumiko: case upside down, cap on the bottom with the lips on the end and both sides. Holes 5/32 in from the end and side lips. Drill 1/8 × 1/2 deep through the 1/4 bottom into the side finger, then turn the cap end for end.',
+    'Kumiko: case upside down, cap on the bottom with the lips on the end and both sides. Holes 5/32 in from the end and side lips. Lips 2 25/64 apart (case + 1/64): push the cap against one side lip as you drill. Trim the finger ends flush first. Drill 1/8 × 1/2 deep through the 1/4 bottom into the side finger, then turn the cap end for end.',
     'Holes land in the centre of the 5/16 wall every time.',
 ])
 
@@ -472,6 +485,8 @@ s.column([
     'Op 2 (top up): the island fits the recess just cut, so the window and ledge land exactly centred: ledge 8 1/2 × 1 1/4 × 7/32, window 8 1/4 × 1 through.',
     'Two lids per op each run: Op 1 on A and B; then flip them to Op 2 and load C and D in Op 1.',
     'Cams (Ø1 1/4, pivot 0.135 off-centre on a 1/4-20 bolt): turn to lock against the lid end; a snug quarter turn is enough.',
+    'Window: leave a 0.01 skin, then cut the slug free with a knife (or clear it as a pocket). A loose slug cut straight through can catch the bit.',
+    'Put a strip of double-sided tape under each lid as well as the cams.',
     'Toolpaths come from the Fusion model (Kumiko lid fixture component).',
 ])
 
@@ -502,19 +517,32 @@ s.dim(jb, (0, 6.0, 0), (6, 6.0, 0), 'h', -.55, text='6" at the groove')
 s.dim(jb, (6, 5.25, 0), (6, 6.75, 0), 'v', .2)
 s.note(jb, (-.4, 5.6, 0), -.25, .25, '45°')
 s.note(jb, (6, 5.6, 0), .25, .25, '90°')
-s.text(5.75, 4.8, 'Groove A: 3/32 wide', .075, anchor='middle'); s.text(5.75, 4.93, '× 3/16 deep, centred', .075, anchor='middle')
-s.text(5.75, 6.35, 'Groove B: 1/8 wide', .075, anchor='middle'); s.text(5.75, 6.48, '× 3/16 deep, centred', .075, anchor='middle')
+s.text(5.75, 4.8, 'Groove A: 7/64 wide', .075, anchor='middle'); s.text(5.75, 4.93, '× 3/16 deep, centred', .075, anchor='middle')
+s.text(5.75, 6.35, 'Groove B: 9/64 wide', .075, anchor='middle'); s.text(5.75, 6.48, '× 3/16 deep, centred', .075, anchor='middle')
+fa = View(s, K, 'top', 1/4, 5.0, 3.2, names=['Fence block A'], hidden=False)
+s.text(5.0, 2.82, 'A · 30° / 60°', .075, anchor='middle', italic=True)
+s.text(5.62, 4.0, 'FENCE BLOCKS · 1/4" = 1"', .085, True, 'middle')
+s.dim(fa, (8.0, 2.75, 0), (11.5, 2.75, 0), 'h', .18)
+s.dim(fa, (8.0, 2.75, 0), (8.0, 4.7707, 0), 'v', -.18, text='2 1/32"')
+fb = View(s, K, 'top', 1/4, 6.25, 3.05, names=['Fence block B'], hidden=False)
+s.text(6.42, 2.55, 'B · 45°', .075, anchor='middle', italic=True)
+s.dim(fb, (12.0, 2.75, 0), (15.5, 2.75, 0), 'h', .18)
 s.column([
     (1, 'Strip thicknessing board, maple', '3/4 × 3 × 14'),
     (1, 'Angle jig A, maple', '3/4 × 1 1/2 × 7 3/4'),
     (1, 'Angle jig B, maple', '3/4 × 1 1/2 × 6 3/4'),
+    (1, 'Fence block A, maple, 30-60-90', '3/4 × 2 1/32 × 3 1/2 legs'),
+    (1, 'Fence block B, maple, 45-45-90', '3/4 × 3 1/2 × 3 1/2 legs'),
 ], [
     'Board grooves: 3/32 deep (lattice strips), 1/8 deep (frame), 3/16 deep (strips on edge). Each groove stops 1/2 in from the end: that wall is the planing stop.',
     'Cut the grooves on the router table with a stop block, or on the X-Carve; flat bottoms matter more than width.',
     'Use: rip the strip a hair oversize, drop it in, plane until the sole rides on the board. Every strip comes out identical.',
     'Angle jigs: the strip lies in the groove and the jig rides the shooting board (sheet J3) like a workpiece. The 30° end trims asanoha pieces, the 60° end the mating cuts; jig B does the 45° frame corners and square ends.',
+    'Grooves are the strip thickness + 1/64 (A 7/64 for 3/32 strips, B 9/64 for 1/8 frame) so the strip drops in. Cut them to fit a test strip.',
+    'Fence blocks: right-angle corner where the shooting-board fence meets the bed, one leg on the fence, one along the bed edge (1/32 back). The jig bears on the long face. Block A one way up = 30°, turned over = 60°; block B = 45°. Jig B square end: straight against the fence.',
     'Saw the ends close first; the jig is for a final shaving only.',
-    'Cut the jig angles on the table saw with a sled and check them against a drafting triangle before cutting the groove.',
+    'Cut the jig and block angles on the table saw with a sled and check them against a drafting triangle before cutting the groove.',
+    'Strip board wear: once at thickness the plane rides the board and slowly wears it. Never flatten it (that changes the depths); check the groove depths with calipers now and then.',
 ])
 
 # =====================================================================

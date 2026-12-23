@@ -131,8 +131,8 @@ def shooting_parts(anim_only=False, prefix=''):
 def shooting():
     ps = shooting_parts()
     ps.append(part('Donkey-ear ramp, 45 deg (removable)', 'oak',
-                   [('add', S('x', 12.75, 3.25, poly([(-1.98, .75), (.75, .75), (.75, 3.48)])))],
-                   note='Drops in against the fence for Inro miters. Long point (outside face) down on the ramp.'))
+                   [('add', S('x', 12.75, 3.25, poly([(-1.96875, .75), (3.03125, .75), (3.03125, 5.75)])))],
+                   note='5 in legs: carries 7 in of the 10 1/2 Inro side. Toe 1/32 short of the bed edge.'))
     # scene 1: Sashi end square
     end_piece = part('Workpiece: Sashi closed end (ash)', 'ash', [('add', box(14.75, -2.03, .75, 16, -.78, .75 + T))], ref=True, fusion=False)
     # scene 2: Inro side, pre-mitered, on the ramp
@@ -157,8 +157,8 @@ def shooting():
                                          (11.4, (0, -.4, 0), None), (11.7, (0, 0, 0), None), (13.0, (10.5, 0, 0), None)])},
     ]
     anim = dict(duration=14.5, tracks=tracks,
-                cam=[{'t': 0, 'pos': [6, -13, 9], 'target': [13, -1, 1]}, {'t': 6.5, 'pos': [8, -13, 10], 'target': [13.5, -0.5, 2]},
-                     {'t': 14.5, 'pos': [10, -12, 11], 'target': [14, 0, 3]}],
+                cam=[{'t': 0, 'pos': [6, -13, 9], 'target': [13, -1, 1]}, {'t': 6.5, 'pos': [6, -21, 16], 'target': [13.5, 1, 3.8]},
+                     {'t': 14.5, 'pos': [8, -20, 17], 'target': [14, 1.5, 4.2]}],
                 captions=[[0, 6, 'Shooting board: plane on its side trues every end square and to exact length'],
                           [6, 9, 'Drop in the 45 deg donkey-ear ramp for the Inro miters'],
                           [9, 14.5, 'A few strokes and the miter is dead on: no gaps for the keys to hide']])
@@ -172,13 +172,15 @@ YB = -1.5625      # back plate face: blade centre is 1 9/16 from it (lid key hei
 def spline():
     ps = []
     kerf = box(-20, -1/16, -0.2, 20, 1/16, ZT + .25)
-    ps.append(part('Carriage base, 1/2 ply', 'ply', [('add', box(-4.5, -2.875, 0, 4.5, 1.75, .5)), ('cut', kerf)],
+    ps.append(part('Carriage base, 1/2 ply', 'ply', [('add', box(-9.75, -2.875, 0, 4.5, 1.75, .5)), ('cut', kerf)],
                    note='Edge at y=-2 7/8 rides the rip fence. Kerf runs through it.'))
-    vprof = poly([(-3, .5), (3, .5), (3, 3), (2, 3), (0, ZT), (-2, 3), (-3, 3)])
+    vprof = poly([(-5.25, .5), (3, .5), (3, 3), (2, 3), (0, ZT), (-4.5, 5.5), (-5.25, 5.5)])
     ps.append(part('V cradle, 90 deg', 'oak', [('add', S('y', YB, 1.75 - YB, vprof)), ('cut', kerf)],
-                   note='Trough 1 in above the table; blade set 1/4 in above the trough.'))
-    ps.append(part('Back plate (case bottom stop)', 'ply', [('add', box(-3, YB - .75, .5, 3, YB, 4.0))]))
-    ps.append(part('Handle', 'oak', [('add', box(-.5, YB - .75, 4.0, .5, YB, 5.25))]))
+                   note='Trough 1 in above the table; blade set 1/4 in above the trough. Long wing carries the 10 1/2 side.'))
+    ps.append(part('Back plate (case bottom stop)', 'ply', [('add', box(-5.25, YB - .75, .5, 3, YB, 5.5))]))
+    ps.append(part('Handle', 'oak', [('add', box(-.5, YB - .75, 5.5, .5, YB, 6.75))]))
+    ps.append(part('Blade guard block', 'oak', [('add', box(-9.75, -1.0, .5, -5.25, 1.0, 2.0)), ('cut', kerf)],
+                   note='4 1/2 long: at the stop the whole exposed arc of a 10 in blade is inside the cradle and this block.'))
     def diamond(th):
         d = 1.5 / S2
         return S('y', YB, th, poly([(0, ZT), (d, ZT + d), (0, ZT + 2 * d), (-d, ZT + d)]))
@@ -200,27 +202,28 @@ def spline():
     ps.append(table_slab(-14, -8, 14, 8, [box(-6, -.25, -1.1, 6, .25, .1)]))
     ps.append(part('Rip fence', 'alu', [('add', box(-14, -4.375, 0, 14, -2.875, 2.5))], anim_only=True))
     ps.append(part('Saw blade, 1/8 kerf', 'steel', [('add', S('y', -1/16, 1/8, circ(0, ZT + .25 - 5, 5)))], anim_only=True))
-    carriage = ['Carriage base, 1/2 ply', 'V cradle, 90 deg', 'Back plate (case bottom stop)', 'Handle']
+    carriage = ['Carriage base, 1/2 ply', 'V cradle, 90 deg', 'Back plate (case bottom stop)', 'Handle', 'Blade guard block']
     sp1, sp2 = 'Spacer 3/4 (middle key)', 'Spacer 1 1/8 (low key)'
     t1, t2, t3 = 1.6, 7.0, 12.8
-    xs = [(0, -8)]
+    X0, X1 = -4.0, 6.5     # start clear of the blade; stop with the blade in the guard block
+    xs = [(0, X0)]
     for t0 in (t1, t2, t3):
-        xs += [(t0, -8), (t0 + 2.2, 8), (t0 + 2.6, 8), (t0 + 3.6, -8)]
+        xs += [(t0, X0), (t0 + 2.2, X1), (t0 + 2.6, X1), (t0 + 3.6, X0)]
     def follow(ta, tb, d=(0, 0, 0)):
         return [(t, (x + d[0], d[1], d[2]), None) for t, x in xs if ta <= t <= tb]
     tracks = [{'parts': carriage, 'keys': ease_keys([(t, (x, 0, 0), None) for t, x in xs])}]
-    ck = [(0, (-8, 0, 4), None), (1.2, (-8, 0, 0), None)] + follow(t1, t1 + 3.6) + \
-         [(5.4, (-8, 0, 0), None), (5.7, (-8, 0, 6), None), (6.3, (-8, .75, 6), None), (6.8, (-8, .75, 0), None)] + \
+    ck = [(0, (X0, 0, 4), None), (1.2, (X0, 0, 0), None)] + follow(t1, t1 + 3.6) + \
+         [(5.4, (X0, 0, 0), None), (5.7, (X0, 0, 6), None), (6.3, (X0, .75, 6), None), (6.8, (X0, .75, 0), None)] + \
          follow(t2, t2 + 3.6, (0, .75, 0)) + \
-         [(10.8, (-8, .75, 0), None), (11.1, (-8, .75, 6), None), (12.1, (-8, 1.125, 6), None), (12.6, (-8, 1.125, 0), None)] + \
+         [(10.8, (X0, .75, 0), None), (11.1, (X0, .75, 6), None), (12.1, (X0, 1.125, 6), None), (12.6, (X0, 1.125, 0), None)] + \
          follow(t3, t3 + 3.6, (0, 1.125, 0))
     tracks.append({'parts': names, 'keys': ease_keys(ck)})
     def inV(B, xc): return (xc - B[0], -B[1], -B[2])
     def up(B, xc): return (xc - B[0], -B[1], -B[2] + 2.5)
-    k1 = [(0, (0, 0, 0), None), (5.7, (0, 0, 0), None), (5.9, (0, 0, 3.5), None), (6.1, up(B1, -8), None), (6.3, inV(B1, -8), None)] + \
+    k1 = [(0, (0, 0, 0), None), (5.7, (0, 0, 0), None), (5.9, (0, 0, 3.5), None), (6.1, up(B1, X0), None), (6.3, inV(B1, X0), None)] + \
          [(t, inV(B1, x), None) for t, x in xs if t2 <= t <= t2 + 3.6] + \
-         [(10.8, inV(B1, -8), None), (11.15, up(B1, -8), None), (11.35, (0, 0, 3.5), None), (11.5, (0, 0, 0), None)]
-    k2 = [(0, (0, 0, 0), None), (11.5, (0, 0, 0), None), (11.7, (0, 0, 3.5), None), (11.9, up(B2, -8), None), (12.1, inV(B2, -8), None)] + \
+         [(10.8, inV(B1, X0), None), (11.15, up(B1, X0), None), (11.35, (0, 0, 3.5), None), (11.5, (0, 0, 0), None)]
+    k2 = [(0, (0, 0, 0), None), (11.5, (0, 0, 0), None), (11.7, (0, 0, 3.5), None), (11.9, up(B2, X0), None), (12.1, inV(B2, X0), None)] + \
          [(t, inV(B2, x), None) for t, x in xs if t3 <= t <= t3 + 3.6]
     tracks.append({'parts': [sp1], 'keys': ease_keys(k1)})
     tracks.append({'parts': [sp2], 'keys': ease_keys(k2)})
@@ -230,7 +233,7 @@ def spline():
                {'parts': [names[2]], 'vis': [[0, False], [cross[1], True], [cross[2], False]]},
                {'parts': [names[3]], 'vis': [[0, False], [cross[2], True]]}]
     anim = dict(duration=17.5, tracks=tracks,
-                cam=[{'t': 0, 'pos': [-14, -12, 12], 'target': [-2, 0, 2.5]}, {'t': 17.5, 'pos': [-6, -15, 9], 'target': [0, 0, 2.0]}],
+                cam=[{'t': 0, 'pos': [-18, -17, 17], 'target': [-1, 0, 4.0]}, {'t': 17.5, 'pos': [-8, -21, 13], 'target': [1, 0, 3.6]}],
                 captions=[[0, 1.6, 'Keyed-miter cradle: the glued Inro case rides corner-down past the blade'],
                           [1.6, 5.5, 'Bottom against the back plate: top key slot (lid), 1/4 deep'],
                           [5.5, 10.9, 'Drop in the 3/4 spacer: middle slot'],
@@ -320,11 +323,11 @@ def pegs():
     kb = [part('Kumiko case, upside down (walnut)', 'walnut',
                [('add', box(-HX, OY - HY, 0, HX, OY + HY, 1.25)), ('cut', box(-HX + T, OY - HY + T, -.1, HX - T, OY + HY - T, 1.0))], ref=True)]
     ps += kb
-    lip = .375
+    lip, c = .375, 1/128   # lips 2 25/64 apart: case + 1/64
     ops = [('add', box(3.25, OY - HY - lip, 1.25, HX + lip, OY + HY + lip, 1.75)),
            ('add', box(HX, OY - HY - lip, .75, HX + lip, OY + HY + lip, 1.25)),
-           ('add', box(3.25, OY + HY, .75, HX + lip, OY + HY + lip, 1.25)),
-           ('add', box(3.25, OY - HY - lip, .75, HX + lip, OY - HY, 1.25))]
+           ('add', box(3.25, OY + HY + c, .75, HX + lip, OY + HY + lip, 1.25)),
+           ('add', box(3.25, OY - HY - lip, .75, HX + lip, OY - HY - c, 1.25))]
     kx, ky = HX - 5/32, HY - 5/32
     ops += [('cut', cyl_z(kx, OY + sy * ky, 5/64, 1, 2)) for sy in (1, -1)]
     ps.append(part('Kumiko peg cap (sits on the bottom)', 'maple', ops,
@@ -469,10 +472,17 @@ def kumiko():
     cot = lambda a: 1 / math.tan(math.radians(a))
     A = poly([(-.75 * cot(30), -.75), (6 + .75 * cot(60), -.75), (6 - .75 * cot(60), .75), (.75 * cot(30), .75)])
     B = poly([(-.75, -.75), (6, -.75), (6, .75), (.75, .75)])
-    ja = part('Angle jig A: 30 / 60 deg (3/32 strips)', 'maple', [('add', S('z', 0, .75, A)), ('cut', box(-3, -3/64, .75 - 3/16, 8, 3/64, .9))],
+    ja = part('Angle jig A: 30 / 60 deg (3/32 strips)', 'maple', [('add', S('z', 0, .75, A)), ('cut', box(-3, -7/128, .75 - 3/16, 8, 7/128, .9))],
               xform=XF(None, (0, 3.5, -.75)))
-    jb = part('Angle jig B: 45 / 90 deg (1/8 frame)', 'maple', [('add', S('z', 0, .75, B)), ('cut', box(-3, -1/16, .75 - 3/16, 8, 1/16, .9))],
+    jb = part('Angle jig B: 45 / 90 deg (1/8 frame)', 'maple', [('add', S('z', 0, .75, B)), ('cut', box(-3, -9/128, .75 - 3/16, 8, 9/128, .9))],
               xform=XF(None, (0, 6.0, -.75)))
+    # fence blocks: right-angle corner sits where the shooting-board fence meets the bed edge
+    FA = poly([(0, 0), (3.5, 0), (0, 3.5 * math.tan(math.radians(30)))])
+    FB = poly([(0, 0), (3.5, 0), (0, 3.5)])
+    fa = part('Fence block A: 30 / 60 deg', 'maple', [('add', S('z', 0, .75, FA))], xform=XF(None, (8.0, 2.75, -.75)),
+              note='Legs along the fence and the bed edge. One way up gives 30 deg, turned over gives 60 deg.')
+    fb = part('Fence block B: 45 deg', 'maple', [('add', S('z', 0, .75, FB))], xform=XF(None, (12.0, 2.75, -.75)))
+    ps += [fa, fb]
     ps += [ja, jb]
     # scene 1: strip in groove 1, proud then planed
     st = [part('Kumiko strip (maple), ripped', '#efe0bd', [('add', box(.5, -.875 - 3/32, -3/32, 12.5, -.875 + 3/32, 1/8))], ref=True, fusion=False),
@@ -482,17 +492,21 @@ def kumiko():
     ps += pl
     # scene 2 (animation only): angle jig A on a shooting board, at y = -14
     OY = -14
+    JX = 16 - 3.5 - 1.5 + .02 / math.tan(math.radians(30))   # jig A against fence block A
     sb = [offset_part(p, 0, OY, 0) for p in shooting_parts(anim_only=True, prefix='SB ')]
     ps += sb
-    jA2 = part('SB angle jig A', 'maple', [('add', S('z', 0, .75, A)), ('cut', box(-3, -3/64, .75 - 3/16, 8, 3/64, .9))],
-               anim_only=True, xform=XF(Rz(150), (10, OY - 2.0, .75)))
+    jA2 = part('SB angle jig A', 'maple', [('add', S('z', 0, .75, A)), ('cut', box(-3, -7/128, .75 - 3/16, 8, 7/128, .9))],
+               anim_only=True, xform=XF(Rz(150), (JX, OY - 2.0, .75)))
     ps.append(jA2)
+    ps.append(part('SB fence block A', 'maple', [('add', S('z', .75, .75, poly([(12.5, OY - 1.98), (16, OY - 1.98),
+                                                                              (16, OY - 1.98 + 3.5 * math.tan(math.radians(30)))])))],
+                   anim_only=True))
     th = math.radians(30)
     yl, yh = -3/64, 3/64
     sq = box(-.12, yl, .75 - 3/16, 3.5, yh, .75)
     cutv = poly([(yl / math.tan(th), yl), (3.5, yl), (3.5, yh), (yh / math.tan(th), yh)])
-    ps.append(part('SB strip, square end', '#efe0bd', [('add', sq)], anim_only=True, xform=XF(Rz(150), (10, OY - 2.0, .75))))
-    ps.append(part('SB strip, 30 deg end', '#efe0bd', [('add', S('z', .75 - 3/16, 3/16, cutv))], anim_only=True, xform=XF(Rz(150), (10, OY - 2.0, .75))))
+    ps.append(part('SB strip, square end', '#efe0bd', [('add', sq)], anim_only=True, xform=XF(Rz(150), (JX, OY - 2.0, .75))))
+    ps.append(part('SB strip, 30 deg end', '#efe0bd', [('add', S('z', .75 - 3/16, 3/16, cutv))], anim_only=True, xform=XF(Rz(150), (JX, OY - 2.0, .75))))
     ps += [offset_part(p, 0, OY, 0) for p in block_plane('SB plane', 2.0)]
     pln = [p['name'] for p in pl]
     sbp = ['SB plane sole', 'SB plane body']
@@ -510,7 +524,7 @@ def kumiko():
                 cam=[{'t': 0, 'pos': [1, -13, 10], 'target': [7, -.4, 0]}, {'t': 6.0, 'pos': [11, -13, 10], 'target': [7, -.4, 0]},
                      {'t': 6.9, 'pos': [3, OY - 15, 14], 'target': [10, OY - .8, .9]}, {'t': 14, 'pos': [13, OY - 15, 14], 'target': [10.5, OY - .8, .9]}],
                 captions=[[0, 6.2, 'Kumiko strips: plane until the sole rides the board. Every strip identical'],
-                          [6.2, 10.5, 'Angle jig on the shooting board: 30 deg face trims the strip end'],
+                          [6.2, 10.5, 'Angle jig against its fence block: the 30 deg face trims the strip end'],
                           [10.5, 14, 'Jig A: 30 and 60 deg (asanoha pieces). Jig B: 45 and 90 deg (frame)']])
     return dict(key='kumiko', title='Kumiko strip board and angle jigs', parts=ps, anim=anim)
 
