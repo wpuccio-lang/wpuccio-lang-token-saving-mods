@@ -76,9 +76,15 @@ def build_part(comp, p):
     if xf:
         M, t = xf['m'], xf['t']
         mat = adsk.core.Matrix3D.create()
-        mat.setWithCoordinateSystem(P(*t), adsk.core.Vector3D.create(M[0][0], M[1][0], M[2][0]),
-                                    adsk.core.Vector3D.create(M[0][1], M[1][1], M[2][1]),
-                                    adsk.core.Vector3D.create(M[0][2], M[1][2], M[2][2]))
+        vx = adsk.core.Vector3D.create(M[0][0], M[1][0], M[2][0]); vx.normalize()
+        vy = adsk.core.Vector3D.create(M[0][1], M[1][1], M[2][1])
+        vz = vx.crossProduct(vy); vz.normalize()
+        vy = vz.crossProduct(vx); vy.normalize()
+        # MoveFeature works in world space: shift so the move happens in the jig's own frame
+        a = AT
+        R = [[vx.x, vy.x, vz.x], [vx.y, vy.y, vz.y], [vx.z, vy.z, vz.z]]
+        tw = [t[i] + a[i] - sum(R[i][k] * a[k] for k in range(3)) for i in range(3)]
+        mat.setWithCoordinateSystem(P(*tw), vx, vy, vz)
         coll = adsk.core.ObjectCollection.create()
         for b in bodies: coll.add(b)
         mi = comp.features.moveFeatures.createInput2(coll)
@@ -96,6 +102,8 @@ def run(_context):
     root = des.rootComponent
     lib = app.materialLibraries.itemByName('Fusion Appearance Library')
     jig = [j for j in json.load(open(DATA)) if j['key'] == KEY][0]
+    global AT
+    AT = jig['at']
     for o in root.occurrences:
         assert o.component.name != jig['title'], 'already built: ' + jig['title']
     m = adsk.core.Matrix3D.create()
