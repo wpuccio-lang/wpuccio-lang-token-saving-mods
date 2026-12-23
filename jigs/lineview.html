@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#fff}</style></head><body>
+<canvas id="c"></canvas>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+const cv = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+// faces: white, black where the face is nearly edge-on (cylinder silhouettes)
+const faceMat = new THREE.ShaderMaterial({
+  vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `varying vec3 vN; void main(){ float d = abs(vN.z); gl_FragColor = d < 0.22 ? vec4(0.,0.,0.,1.) : vec4(1.,1.,1.,1.); }`,
+  polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
+// view: {right:[..], up:[..], dir:[..] (toward viewer), uc, vc, wIn, hIn, scale, dpi, hidden}
+window.render = (meshes, view) => {
+  const ppi = view.dpi;                       // pixels per paper inch
+  const W = Math.round(view.wIn * ppi), H = Math.round(view.hIn * ppi);
+  renderer.setSize(W, H, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
+  const hw = view.wIn / view.scale / 2, hh = view.hIn / view.scale / 2;   // model half-extents
+  const cam = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 0.1, 1000);
+  const R = new THREE.Vector3(...view.right), U = new THREE.Vector3(...view.up), D = new THREE.Vector3(...view.dir);
+  const C = R.clone().multiplyScalar(view.uc).add(U.clone().multiplyScalar(view.vc));
+  if (view.wc !== undefined) C.add(D.clone().multiplyScalar(view.wc));
+  cam.up.copy(U); cam.position.copy(C.clone().add(D.clone().multiplyScalar(300))); cam.lookAt(C);
+  cam.near = 1; cam.far = 600; cam.updateProjectionMatrix();
+  const dash = 0.05 / view.scale;
+  for (const m of meshes) {
+    let g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3)); g.setIndex(m.f);
+    const gn = g.toNonIndexed(); gn.computeVertexNormals();
+    scene.add(new THREE.Mesh(gn, faceMat));
+    const eg = new THREE.EdgesGeometry(g, 20);
+    const vis = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x000000 }));
+    vis.renderOrder = 2; scene.add(vis);
+    if (view.hidden) {
+      const hl = new THREE.LineSegments(eg, new THREE.LineDashedMaterial({ color: 0x777777, dashSize: dash, gapSize: dash * 0.7, depthFunc: THREE.GreaterDepth, depthWrite: false }));
+      hl.computeLineDistances(); hl.renderOrder = 1; scene.add(hl);
+    }
+  }
+  renderer.render(scene, cam);
+  return cv.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
