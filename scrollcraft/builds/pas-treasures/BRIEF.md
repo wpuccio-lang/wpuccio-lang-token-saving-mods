@@ -43,6 +43,8 @@ last tenth holds on the open piece.
 **Signature move:** the door. Camera pose solved from the photo, door drawn in true
 perspective about its real hinge, landing on the real open photograph.
 
-## Facts still to confirm with the owner
-- Which pieces were built and which were restored (labels do not say).
-- The chest, tool chest and drawing desk may be restored antiques.
+## Facts from the owner
+- The humidor, tool chest and drawing desk are **restored**, not built, by Pa. Their labels say so.
+
+## Still to confirm
+- Wood and joinery details on the labels, written from site captions and the photos.
