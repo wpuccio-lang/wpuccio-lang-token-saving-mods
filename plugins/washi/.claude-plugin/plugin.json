@@ -1,0 +1,20 @@
+{
+  "name": "washi",
+  "version": "0.1.0",
+  "description": "A restrained Japanese paper theme: warm washi surfaces, sumi ink text and a choice of traditional accent colors.",
+  "userConfig": {
+    "accent": {
+      "type": "string",
+      "title": "Accent",
+      "description": "Accent color: persimmon, ai-iro (indigo), matcha, fuji (wisteria), or custom.",
+      "default": "persimmon",
+      "options": ["persimmon", "ai-iro", "matcha", "fuji", "custom"]
+    },
+    "customAccent": {
+      "type": "string",
+      "title": "Custom accent",
+      "description": "Six-digit hex such as #B5543A, used when Accent is custom.",
+      "default": "#B5543A"
+    }
+  }
+}
