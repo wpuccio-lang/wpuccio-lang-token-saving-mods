@@ -95,13 +95,14 @@ let hidden = false
 const PER_M = 1e-6
 
 /**
- * List prices per token, from the claude-api skill (model-migration.md), read 2026-11-02.
+ * List prices per token, from the claude-api skill (SKILL.md, cached 2026-12-10).
  * Anything else (Jev, an unknown model) has no price: the pane says so instead of guessing.
  */
 function priceOf(model: string, prompt: number): { in: number; out: number } | null {
   const m = model.toLowerCase()
+  if (/(fable|mythos)-5[-.]2/.test(m) || /^(fable|mythos)(\[|$)/.test(m)) return { in: 8 * PER_M, out: 40 * PER_M }
   if (/fable|mythos/.test(m)) return { in: 10 * PER_M, out: 50 * PER_M }
-  if (/opus-5[-.]5/.test(m) || /^opus(\[|$)/.test(m)) return { in: 4 * PER_M, out: 20 * PER_M }
+  if (/opus-5[-.][56]/.test(m) || /^opus(\[|$)/.test(m)) return { in: 4 * PER_M, out: 20 * PER_M }
   if (/opus-5(?![-.]\d)/.test(m)) return { in: 5 * PER_M, out: 25 * PER_M }
   if (/sonnet-5/.test(m) || /^sonnet(\[|$)/.test(m)) return { in: 2 * PER_M, out: 10 * PER_M }
   if (/haiku-5[-.]5/.test(m) || /^haiku(\[|$)/.test(m)) {
@@ -112,18 +113,18 @@ function priceOf(model: string, prompt: number): { in: number; out: number } | n
 }
 
 /**
- * Prompt cache prices per token, from the claude-api skill (prompt-caching.md, models.md), read 2026-11-03.
+ * Prompt cache prices per token, from the claude-api skill (prompt-caching.md, models.md), read 2026-12-24.
  * Claude Code writes the cache with the 1-hour TTL (ephemeral_1h_input_tokens), so a write is 2x input.
- * A read is 0.05x input on Opus 5.5, 0.025x on Fable 5.1 and Mythos 5.1, 0.1x on the others.
+ * A read is 0.05x input on Opus and Sonnet 5.5 and 5.6, 0.025x on Fable and Mythos 5.1 and 5.2, 0.1x on the others.
  */
 function cacheOf(model: string): { write: number; read: number } | null {
   const p = priceOf(model, 0)
   if (!p) return null
   const m = model.toLowerCase()
   const readX =
-    /(fable|mythos)-5[-.]1/.test(m) || /^(fable|mythos)(\[|$)/.test(m)
+    /(fable|mythos)-5[-.][12]/.test(m) || /^(fable|mythos)(\[|$)/.test(m)
       ? 0.025
-      : /opus-5[-.]5/.test(m) || /^opus(\[|$)/.test(m)
+      : /(opus|sonnet)-5[-.][56]/.test(m) || /^(opus|sonnet)(\[|$)/.test(m)
         ? 0.05
         : 0.1
   return { write: 2 * p.in, read: readX * p.in }

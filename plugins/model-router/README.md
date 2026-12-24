@@ -31,7 +31,7 @@ This is a copy of `cli-tool/components/mods/productivity/jev-model-router` from 
 - **The /mods switch.** `"model-router": false` in `~/.claude/mods/switches.json` turns every hook into `next(e)`. Read at session start and every 3 seconds.
 - **Savings ledger.** When a picked subagent's run ends (`turn.complete`), one line goes to `~/.claude/mods-logs/savings.jsonl` with `"mod":"model-router"`:
   - `model`: the model it ran on. `replaced`: the model it would have run on. `changed`: true or false.
-  - `cost_usd`: `before`, `after` and `saved`, the run's real token counts priced at list price on both models (prices cached 2026-10-06, cache writes at the 5-minute rate, which subagents use). `measured` is always `"estimated"`, because another model may use a different number of tokens.
+  - `cost_usd`: `before`, `after` and `saved`, the run's real token counts priced at list price on both models (prices cached 2026-12-10, cache writes at the 5-minute rate, which subagents use). `measured` is always `"estimated"`, because another model may use a different number of tokens.
   - `before` and `after` are the same token count: a model swap saves dollars, not tokens.
   - `helper`: `{"model":"claude-haiku-5-5","in":…,"out":…}`, the judge call's real token counts.
   - `router`: `"haiku"`.

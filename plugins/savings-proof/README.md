@@ -10,7 +10,7 @@ It reads `~/.claude/mods-logs/savings.jsonl`, the ledger every other mod appends
 - Each `tool_use_id` counts once. A later "real" line replaces an "estimated" one.
 - `/savings sample` shows the 5 test lines in `test/sample-savings.jsonl`, with a SAMPLE DATA banner. `/savings` goes back to the real ledger.
 - Switch: `"savings-proof": false` in `~/.claude/mods/switches.json` turns it off. `/mods` has the toggle. `"savings-proof:hidden": true` only closes the pane, in every chat. Typing `/savings` shows it again.
-- Dollars use list prices from the claude-api skill (2026-11-02, cache prices 2026-11-03). A model with no known price says "price unknown".
+- Dollars use list prices from the claude-api skill (2026-12-10, cache prices 2026-12-24). A model with no known price says "price unknown".
 - A line with `cost_usd.saved` (Model Router, formerly Jev Model Router) saves dollars, not tokens. The pane shows that figure on the row and as "Model choice saved $X" in the totals. It can be below 0 ("cost $X more").
 - A line with a `stably` object counts output tokens, priced at the output price. Its effort, baseline and time show under the row.
 - "Before to after" on the cards leaves out dollar rows and lines that changed nothing. The action count still counts them.

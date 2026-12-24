@@ -10,15 +10,15 @@ const PANE = 'research-router'
 const COMMAND = 'research-router'
 // The cheap worker. Every search, page and brief goes through it, never through the main chat.
 const MODEL = 'claude-haiku-5-5'
-// Haiku 5.5 list prices per million tokens, as Model Router's policy.ts cached them on 2026-10-06.
+// Haiku 5.5 list prices per million tokens, as Model Router's policy.ts cached them on 2026-12-10.
 const PRICE_IN = 0.1
 const PRICE_OUT = 0.5
-// Subagent list prices per million tokens, as Model Router's policy.ts cached them on 2026-10-06.
+// Subagent list prices per million tokens, as Model Router's policy.ts cached them on 2026-12-10.
 // Haiku has a second card for one request whose prompt is over 100K tokens.
 type Price = { input: number; output: number; cacheRead: number; cacheWrite: number }
 const PRICES: { family: RegExp; name: string; small: Price; large?: Price }[] = [
   { family: /opus/i, name: 'Opus', small: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 } },
-  { family: /sonnet/i, name: 'Sonnet', small: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2.5 } },
+  { family: /sonnet/i, name: 'Sonnet', small: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 } },
   {
     family: /haiku/i,
     name: 'Haiku',
