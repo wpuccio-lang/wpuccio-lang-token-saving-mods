@@ -3,7 +3,7 @@
   "owner": {
     "name": "Ben AI"
   },
-  "description": "Seven Claude Code mods that cut token cost, plus a /mods switchboard and a /savings pane",
+  "description": "Nine Claude Code mods: seven that cut token cost, a /mods switchboard and a /savings pane",
   "plugins": [
     {
       "name": "input-router",
