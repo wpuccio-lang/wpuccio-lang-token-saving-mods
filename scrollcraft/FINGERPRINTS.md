@@ -28,9 +28,8 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
+| pas-treasures | Gallery / catalog | Index of pieces that jumps, logo as a hung tag, one CTA | Bowl on a shelf, rises past the wall title | pin, pan, pin (peak, 4.8), flow, pin; 5 acts, about 13.5vh | Empty lit spot with a blank wall label holding the CTA | Real chest door swings open in solved photo perspective | Forest-green gallery wall, owner's own photo cutouts | 4500 |
 
-*(empty: your first build has nothing to clear, so build whatever the interview
-points at. From the second onwards, this table is the constraint.)*
 
 ---
 
@@ -41,7 +40,7 @@ reusing: a grammar, a nav treatment, a close pattern, a signature move, an
 act-count-and-length band. The shared columns are what the next build inherits
 as a constraint, so writing them down is the whole point.
 
-Nothing is taken yet.
+- **pas-treasures:** gallery grammar, wall-label schema (Made of / Look for), the opening door, the empty-spot close, forest green with maple accent.
 
 ---
 

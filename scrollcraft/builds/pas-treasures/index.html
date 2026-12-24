@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pa's Treasures Gallery</title>
+<meta name="claude:search" content="A scroll-through gallery of handmade and refinished wood pieces from Pa's Treasures: an oak bowl, mirror, cutting board, tea box, spoon, tool chest and drawing desk on a forest-green wall. A chest of drawers swings open as you scroll to show a humidor. Ends with a link to commission a piece.">
+<meta name="description" content="Walk through furniture, boxes and bowls from Pa's shop, then commission a piece of your own.">
+<meta name="theme-color" content="#21382f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2321382f'/><path d='M11 25V7h6a5.5 5.5 0 0 1 0 11h-6' fill='none' stroke='%23e3b877' stroke-width='3.5'/></svg>">
+<link rel="preload" href="fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#commission">Skip to commissions</a>
+
+<header class="bar">
+  <a class="tag" href="#bowl" aria-label="Pa's Treasures, back to the start"><img src="assets/logo.webp" width="327" height="130" alt=""></a>
+  <nav class="index" aria-label="Pieces in the gallery">
+    <button class="index__toggle" type="button" aria-expanded="false" aria-controls="index-list">Pieces</button>
+    <ul id="index-list">
+      <li><a href="#bowl">Bowl</a></li>
+      <li><a href="#mirror">Mirror</a></li>
+      <li><a href="#board">Board</a></li>
+      <li><a href="#teabox">Tea box</a></li>
+      <li><a href="#spoon">Spoon</a></li>
+      <li><a href="#toolchest">Tool chest</a></li>
+      <li><a href="#desk">Drawing desk</a></li>
+      <li><a href="#chest">Chest</a></li>
+    </ul>
+  </nav>
+  <a class="cta cta--bar" href="https://www.pastreasures.store/commission-a-piece">Commission a piece</a>
+</header>
+
+<main>
+
+<!-- 1. One bowl, already on the shelf -->
+<section id="bowl" class="room" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#21382f">
+  <div data-sc-stage class="hero">
+    <div class="window" aria-hidden="true"></div>
+    <h1 class="hero__title sc-display">Creating heirlooms for all.</h1>
+    <div class="hero__piece">
+      <img class="hero__bowl" src="assets/bowl.webp" width="1169" height="878" alt="A round turned oak bowl with a pale band of grain sweeping across its side">
+    </div>
+    <div class="shelf hero__shelf" aria-hidden="true"></div>
+    <div class="card hero__card">
+      <h2>Oak bowl</h2>
+      <dl><div><dt>Made of</dt><dd>Oak</dd></div><div><dt>Look for</dt><dd>The pale grain crossing the dark</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The wall -->
+<section id="wall" class="room" data-sc-act="pan" data-sc-span="4.2" data-sc-drift="#1f3a37" aria-label="Six pieces from the shop">
+  <div data-sc-stage>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="rail" data-sc-pan="0.02">
+      <article class="item item--hang" id="mirror">
+        <img class="art art--mirror" src="assets/mirror.webp" width="972" height="1300" alt="Upright mirror in a wide oak frame with an arched top">
+        <div class="card"><h2>Arts and Crafts mirror</h2>
+          <dl><div><dt>Made of</dt><dd>Oak, mirror glass</dd></div><div><dt>Look for</dt><dd>Three dark square pegs stepping into each corner</dd></div></dl></div>
+      </article>
+      <article class="item item--hang" id="board">
+        <img class="art art--board" src="assets/board.webp" width="1200" height="734" alt="Pale maple board with the shape of Long Island inlaid in dark wood">
+        <div class="card"><h2>Long Island cutting board</h2>
+          <dl><div><dt>Made of</dt><dd>Edge-grain maple, 2 inches thick, with sapele</dd></div><div><dt>Look for</dt><dd>The forks of the East End, cut in one inlay</dd></div></dl></div>
+      </article>
+      <article class="item item--shelf" id="teabox">
+        <div class="ledge"><img class="art art--teabox" src="assets/teabox.webp" width="1200" height="785" alt="Square box with pale maple sides and a lid of three dark and red-brown boards"><div class="shelf" aria-hidden="true"></div></div>
+        <div class="card"><h2>Tea box</h2>
+          <dl><div><dt>Made of</dt><dd>Maple sides, three-board lid</dd></div><div><dt>Look for</dt><dd>Thin dark splines locking the corners</dd></div></dl></div>
+      </article>
+      <article class="item item--hang" id="spoon">
+        <figure class="frame"><img class="art--spoon" src="assets/spoon.webp" width="750" height="1000" alt="A hand holding a carved wooden spoon in the sun"></figure>
+        <div class="card"><h2>Carved spoon</h2>
+          <dl><div><dt>Made of</dt><dd>One piece of hardwood</dd></div><div><dt>Look for</dt><dd>The neck, shaped to sit against a thumb</dd></div></dl></div>
+      </article>
+      <article class="item item--shelf" id="toolchest">
+        <div class="ledge"><img class="art art--toolchest" src="assets/toolchest.webp" width="1200" height="901" alt="Oak machinist's tool chest with brass corners, brass latches and a dark carrying handle"><div class="shelf" aria-hidden="true"></div></div>
+        <div class="card"><h2>Gerstner tool chest</h2>
+          <dl><div><dt>Made of</dt><dd>Oak, brass hardware</dd></div><div><dt>Look for</dt><dd>Silvery flecks in the grain at the side</dd></div></dl></div>
+      </article>
+      <article class="item item--stand" id="desk">
+        <img class="art art--desk" src="assets/desk.webp" width="1428" height="1500" alt="Wooden drafting table with a tilting top on an adjustable trestle base">
+        <div class="card"><h2>Drawing desk</h2>
+          <dl><div><dt>Made of</dt><dd>Wood, iron adjusters</dd></div><div><dt>Look for</dt><dd>The iron arc that sets the tilt of the top</dd></div></dl></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The chest that isn't. Longest act on the page. -->
+<section id="chest" class="room" data-sc-act="pin" data-sc-span="4.8" data-sc-drift="#192b26">
+  <div data-sc-stage class="secret">
+    <div class="lamp" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="secret__words">
+      <h2 class="sc-display secret__title"><s>Chest of drawers</s> <span class="secret__answer">Humidor</span></h2>
+      <div class="secret__cards">
+        <div class="card secret__before"><dl><div><dt>Made of</dt><dd>Figured wood, brass drop pulls</dd></div><div><dt>Look for</dt><dd>Two hinges, where a drawer has no use for them</dd></div></dl></div>
+        <div class="card secret__after"><dl><div><dt>Made of</dt><dd>Figured wood, brass drop pulls, metal lining</dd></div><div><dt>Look for</dt><dd>Two drawers that were one door all along</dd></div></dl></div>
+      </div>
+    </div>
+    <div class="chest" data-door data-sc-verify-state="0" role="img" aria-label="What looks like a three-drawer chest. The lower two drawers are one hinged door, and it swings open on a metal-lined humidor.">
+      <div class="chest__shadow"></div>
+      <div class="chest__swing">
+        <img class="chest__layer" src="assets/hum-case.webp" width="1440" height="1440" alt="">
+        <img class="chest__layer chest__closed" src="assets/hum-closed.webp" width="1440" height="1440" alt="">
+        <div class="door door--front"></div>
+        <div class="door door--back"></div>
+      </div>
+      <img class="chest__layer chest__open" src="assets/hum-open.webp" width="1440" height="1440" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- 4. Pa -->
+<section class="pa" data-sc-act="flow" data-sc-drift="#21382f">
+  <figure class="pa__photo" data-sc-reveal="left" data-sc-reveal-at="0.02 0.26"><img src="assets/bench.webp" width="1600" height="900" alt="A hand smoothing a long board in the shop"></figure>
+  <div class="sc-wrap pa__grid">
+    <div data-sc-in data-sc-stagger="70" class="pa__hello">
+      <h2 class="sc-display">I'm Pa.</h2>
+      <p class="sc-lede">Every piece here started as a board and an idea. Some are commissions, some are refinished heirlooms, and some are just things I wanted to make.</p>
+    </div>
+    <dl class="terms" data-sc-in data-sc-stagger="70">
+      <div><dt>What to send</dt><dd>A sketch, a photo, rough measurements or a budget. All of them help, none are required.</dd></div>
+      <div><dt>When you'll hear back</dt><dd>I answer every request myself, usually within two business days.</dd></div>
+      <div><dt>Old pieces</dt><dd>A family heirloom that needs a second life is welcome here too.</dd></div>
+      <div><dt>Delivery</dt><dd>Included within 60 miles of Manhattan.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5. The open spot -->
+<section id="commission" tabindex="-1" class="room" data-sc-act="pin" data-sc-span="1.25" data-sc-drift="#21382f">
+  <div data-sc-stage class="spot">
+    <div class="lamp lamp--spot" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <h2 class="sc-display spot__title">This spot is open.</h2>
+    <div class="card spot__card">
+      <h3>Your piece</h3>
+      <dl><div><dt>Made of</dt><dd>Oak, maple, cherry, ash or walnut</dd></div><div><dt>Made for</dt><dd>You, or someone you love</dd></div></dl>
+      <a class="cta" href="https://www.pastreasures.store/commission-a-piece">Commission a piece</a>
+    </div>
+    <footer class="foot"><span>Pa's Treasures</span><a href="https://www.pastreasures.store">pastreasures.store</a><a href="https://www.instagram.com/pastreasures">@pastreasures</a></footer>
+  </div>
+</section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
