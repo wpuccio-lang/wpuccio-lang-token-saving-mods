@@ -478,7 +478,7 @@ s.column([
     (4, 'Cam clamps, oak, Ø1 1/4', '1/2 thick'),
     (4, '1/4-20 bolts + T-nuts or inserts', ''),
 ], [
-    'Screw the plate to the spoilboard and cut every pocket, island and bolt hole IN PLACE with the same 1/8 bit. Never move the plate after that: the pockets are then exact to the machine.',
+    'Screw the plate to the spoilboard and cut every pocket, island and bolt hole IN PLACE (setup J7: 1/4 up-cut clears the pockets, then the 1/8 bit cleans the corners and bores the bolt holes). Never move the plate after that: the pockets are then exact to the machine.',
     'Op 1 pockets (2): 10.510 × 2.385 × 1/8 deep. Op 2 pockets (2): 10.540 × 2.415 × 1/4 deep, with an island 9.928 × 1.803 × 0.219 tall that fits the lid recess.',
     'Dog-bone corners (Ø3/16) let the square lid corners seat fully.',
     'Op 1 (bottom up): cut the lid recess 9 15/16 × 1 13/16 × 1/4 deep.',
