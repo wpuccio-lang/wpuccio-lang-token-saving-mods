@@ -462,13 +462,15 @@ export interface Price {
 }
 
 /**
- * List prices, as the claude-api skill cached them on 2026-10-06. Haiku 5.5
+ * List prices, as the claude-api skill cached them on 2026-12-10. Haiku 5.5
  * has a second card for a prompt over 100K tokens.
  */
-export const PRICE_DATE = '2026-10-06'
+export const PRICE_DATE = '2026-12-10'
 const PRICES: Record<string, { small: Price; large?: Price }> = {
+  'claude-opus-5-6': { small: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 } },
   'claude-opus-5-5': { small: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 } },
-  'claude-sonnet-5-5': { small: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2.5 } },
+  'claude-sonnet-5-6': { small: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 } },
+  'claude-sonnet-5-5': { small: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 } },
   'claude-haiku-5-5': {
     small: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
     large: { input: 0.5, output: 2.5, cacheRead: 0.05, cacheWrite: 0.625 },
