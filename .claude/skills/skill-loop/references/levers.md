@@ -51,6 +51,9 @@ When an agent fixes the same thing by hand each run (an off-size crop, a wrong d
 - Never let a skill wait on a log for a word. If the word never comes, the loop runs forever. Run the command in the foreground with a long timeout.
 - A judge can prefer an output for what it chose to say, not its finish. Then the fix is a rule about choosing.
 - A new check can cry wolf. Plant a real fault and a harmless near miss, and prove it fails on one and passes on the other.
+- A mod can switch the model under a benchmark. Model Router moved 2 of 4 round 1 runs to Haiku, and their numbers meant nothing.
+- "It isn't there" is only true after a full, unfiltered listing. A filtered one made a run report 7 of 9 plugins missing.
 
 ## What worked on your skills
 Add one line per finished loop, with the number.
+- token-efficient-work: not changed. Two rounds cut cost about 10% ($0.39 to $0.35), but both final judges preferred the current version (8 v 6.5). It still beat no skill at all (20.5 actions v 33.5).

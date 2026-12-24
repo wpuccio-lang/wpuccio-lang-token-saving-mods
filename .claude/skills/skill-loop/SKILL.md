@@ -43,6 +43,8 @@ python $B/bench.py steps <agent-id>         # every action in order
 python $B/bench.py waste <agent-id>         # slowest steps, biggest reads, thinking time against tool time
 ```
 
+Check which model really ran, after every run. A mod or hook such as Model Router can move a test agent to a cheaper model without saying so. Leave out any run that isn't on the same model as the rest, whatever its numbers, and say so on the page.
+
 Open the output and look at it yourself. This is the quality bar. If a run takes under two minutes, run the old version twice, because short runs vary the most. Then tell the user what one run used, and what the whole loop should use (about seven times that). The cost is the API list price. People on a subscription don't pay it, but the runs count toward their limits.
 
 ## 3. Find the waste
