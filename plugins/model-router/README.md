@@ -20,7 +20,7 @@ This is a copy of `cli-tool/components/mods/productivity/jev-model-router` from 
 
 ## Changes in this copy (BenAI, 2026-11-02)
 
-- **Haiku is the only judge.** The TypeSafe and Vercel AI Gateway paths are gone: no HTTP calls, no key options, no env reads.
+- **Haiku is the only judge.** The TypeSafe and Vercel AI Gateway paths are gone: no HTTP calls, no key options, no API key read. The only environment variables it reads are `HOME`, `USERPROFILE`, `OS` and `CLAUDE_CONFIG_DIR`, to find your Claude folder.
 - **The downgrade bar works.** The old fallback (`$.model.classify`) gave a label with no confidence, so a task never moved down from Opus. Haiku now gives a confidence from 0 to 1. A task moves to a cheaper model only when that confidence is at least `minDowngradeConfidence` (0.6). It moves to a dearer model at `minUpgradeConfidence` (0.3) or more.
 - **Fail-open.** A judge call that errors, runs past `timeoutMs`, or answers with no readable tier keeps the model as it is. A confidence that is not a number from 0 to 1 counts as none: it can never move a task down.
 - **Risk forces the deep tier.** `risky` above 0.7 sends the task to `deep`, whatever the tier said. A task already on the deep tier keeps its exact id (`claude-opus-5-5[1m]` stays as it is).
@@ -31,7 +31,7 @@ This is a copy of `cli-tool/components/mods/productivity/jev-model-router` from 
 - **The /mods switch.** `"model-router": false` in `~/.claude/mods/switches.json` turns every hook into `next(e)`. Read at session start and every 3 seconds.
 - **Savings ledger.** When a picked subagent's run ends (`turn.complete`), one line goes to `~/.claude/mods-logs/savings.jsonl` with `"mod":"model-router"`:
   - `model`: the model it ran on. `replaced`: the model it would have run on. `changed`: true or false.
-  - `cost_usd`: `before`, `after` and `saved`, the run's real token counts priced at list price on both models (prices cached 2026-10-06).
+  - `cost_usd`: `before`, `after` and `saved`, the run's real token counts priced at list price on both models (prices cached 2026-12-10, cache writes at the 5-minute rate, which subagents use). `measured` is always `"estimated"`, because another model may use a different number of tokens.
   - `before` and `after` are the same token count: a model swap saves dollars, not tokens.
   - `helper`: `{"model":"claude-haiku-5-5","in":…,"out":…}`, the judge call's real token counts.
   - `router`: `"haiku"`.
@@ -41,6 +41,8 @@ This is a copy of `cli-tool/components/mods/productivity/jev-model-router` from 
 - **Command.** `/model-router` shows the judge, the bars, the picks in this chat and the saving.
 
 Known limit: when the Agent call names no model, the "replaced" model is the parent's. An agent type with its own model in its definition is not seen here, so its saving can be overstated.
+
+Known limit: forks and resumed subagents are never routed. A fork keeps its parent's model and a resume keeps its own.
 
 Known limit: Haiku's confidence is its own estimate. It is not calibrated. A live test shows whether 0.6 separates easy tasks from the rest.
 
@@ -63,10 +65,10 @@ On camera the pane is called "Subagent Model Selector". The folder, the switch k
 
 ```
 ready on the Haiku judge (claude-haiku-5-5, 8000ms limit); routing subagent model
-judge (general-purpose): tier fast (0.86) · effort 1.0 → medium (0.70) · risky 0.02 · 1240ms
-general-purpose: claude-opus-5-5 -> claude-haiku-5-5: fast (confidence 0.86)
-judge (general-purpose): tier fast (0.45) · effort 1.0 → medium (0.50) · risky 0.01 · 1180ms
-general-purpose: kept claude-opus-5-5: kept claude-opus-5-5, wanted claude-haiku-5-5 (confidence 0.45)
+judge (general-purpose "Read README.md and say what"): tier fast (0.86) · effort 1.0 → medium (0.70) · risky 0.02 · 1240ms
+general-purpose "Read README.md and say what": claude-opus-5-5 -> claude-haiku-5-5: fast (confidence 0.86)
+judge (general-purpose "Tidy the notes"): tier fast (0.45) · effort 1.0 → medium (0.50) · risky 0.01 · 1180ms
+general-purpose "Tidy the notes": kept claude-opus-5-5: kept claude-opus-5-5, wanted claude-haiku-5-5 (confidence 0.45)
 ```
 
 - `judge (...)` is what Haiku answered, before the policy.
@@ -90,9 +92,3 @@ logDecisions:           boolean default true
 ## Privacy
 
 The subagent's prompt (cut to 12,000 characters), its description and its agent type go to Haiku through the engine's own model call. Nothing else leaves the machine.
-
-## Tests
-
-```
-claude plugin test ~/.claude/mods/model-router
-```

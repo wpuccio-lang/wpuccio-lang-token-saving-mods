@@ -49,7 +49,7 @@ Do not use the plugin upload button for this zip. It holds nine mods, and the up
 
 6. Check them. Type `/mods`. The Mods pane opens and shows each mod.
 
-7. See the savings. Type `/savings`. The Savings Proof pane (savings-proof v0.2.0) opens and shows the tokens the mods saved.
+7. See the savings. Type `/savings`. The Savings Proof pane (savings-proof v0.2.1) opens and shows the tokens the mods saved.
 
 ## Updating from an older copy
 
