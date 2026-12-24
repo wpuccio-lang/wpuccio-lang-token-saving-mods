@@ -535,7 +535,7 @@ s.column([
     (1, 'Fence block B, maple, 45-45-90', '3/4 × 3 1/2 × 3 1/2 legs'),
 ], [
     'Board grooves: 3/32 deep (lattice strips), 1/8 deep (frame), 3/16 deep (strips on edge). Each groove stops 1/2 in from the end: that wall is the planing stop.',
-    'Cut the grooves on the router table with a stop block, or on the X-Carve; flat bottoms matter more than width.',
+    'Cut the grooves on the X-Carve (setup J8, 1/8 bit, Z0 on the board top). The 1/16 radius left at each stopped end does not affect the stop. Flat bottoms matter more than width.',
     'Use: rip the strip a hair oversize, drop it in, plane until the sole rides on the board. Every strip comes out identical.',
     'Angle jigs: the strip lies in the groove and the jig rides the shooting board (sheet J3) like a workpiece. The 30° end trims asanoha pieces, the 60° end the mating cuts; jig B does the 45° frame corners and square ends.',
     'Grooves are the strip thickness + 1/64 (A 7/64 for 3/32 strips, B 9/64 for 1/8 frame) so the strip drops in. Cut them to fit a test strip.',
@@ -565,7 +565,7 @@ View(s, K, (1, -1.4, 1.2), .85, 3.4, 6.1, hidden=False, label='ISOMETRIC')
 s.column([
     (1, 'Setup block, hard maple', '1/2 × 1 1/4 × 5 1/4'),
 ], [
-    'Each step is 7/8 wide. Mill the blank to 1/2 thick, then cut the steps on the table saw with the miter gauge and a stop, sneaking up on each height with calipers.',
+    'Each step is 7/8 wide. Mill the blank to 5 1/4 x 1 1/4 x exactly 1/2 thick (check with calipers: the top step is the blank face). Tape it down and cut the steps and labels on the X-Carve (setup J9): Z0 on the blank top, 1/8 bit, then the 60 deg V-bit.',
     'Uses: 1/8 Sashi bottom groove · 7/32 Inrō liner reveal and Kumiko lid ledge · 1/4 rabbets and key depth · 5/16 finger height (box-joint bit) · 3/8 spare · 1/2 Inrō lid saw fence.',
     'Set the bit or blade by feel: lay the block over it and rock it; the cutter should just kiss the step.',
     'Check against calipers once a season. Keep it out of the sun and away from the glue bench.',
